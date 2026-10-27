@@ -71,5 +71,5 @@ pages show "delivery charge pending" until the API reports one. See [business-ru
 
 ## Build and deploy
 
-`next build` with `output: standalone` produces a small Node server, packaged in a Docker image in Phase 15.
-Deployment target and environments are described in the SRS (NFR-14).
+`next build` with `output: standalone` produces a small Node server, packaged in a Docker image (`Dockerfile`)
+that a `v*` tag publishes to GHCR. Image, environment keys, Nginx and rollback: [deployment.md](deployment.md).

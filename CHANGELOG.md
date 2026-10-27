@@ -7,6 +7,11 @@ Versions follow [Semantic Versioning](https://semver.org/); v1.0.0 is tagged at 
 
 ### Added
 
+- Phase 15: production Docker image (standalone server, non-root, healthcheck) and a release workflow that pushes
+  it to GHCR on `v*` tags.
+- Phase 15: web app manifest and app icons drawn from the clay-pot mark; bilingual root error boundary.
+- Phase 15: `docs/deployment.md` for the frontend image, environment keys, Nginx and cookie domain, updates and
+  rollback.
 - Shop listings: a compact four-across grid beside the grid and list views, an inline "দেখান: ৯ / ১২ / ১৮ / ২৪"
   page-size picker, and a quick view that opens a dish with its sizes, price and buttons without leaving the list.
 - Product cards: stock status in words and an icon on every card, wishlist and quick view in the photo corner.

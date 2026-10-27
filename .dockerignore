@@ -1,0 +1,24 @@
+# Only what `pnpm build` needs goes into the build context; secrets and local artefacts stay out.
+.git
+.github
+.husky
+node_modules
+.pnpm-store
+.next
+out
+coverage
+playwright-report
+blob-report
+test-results
+e2e
+tests
+docs
+*.md
+*.log
+.env
+.env.*
+Dockerfile
+.dockerignore
+.vscode
+.idea
+.DS_Store

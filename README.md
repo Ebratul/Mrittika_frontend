@@ -38,6 +38,12 @@ pnpm dev              # http://localhost:3000/bn, with the API running on :4000
 
 `/bn/styleguide` shows every token and component (not indexed).
 
+## Docker and releases
+
+`docker build -t mrittika-frontend .` builds the production image (Next.js standalone server, non-root,
+healthcheck on `/bn`). Pushing a `v*` tag publishes it to GHCR. Build arguments, environment keys, the Nginx
+setup and update/rollback steps are in [docs/deployment.md](docs/deployment.md).
+
 ## Documentation
 
 | File                                             | Contents                                      |
@@ -48,6 +54,7 @@ pnpm dev              # http://localhost:3000/bn, with the API running on :4000
 | [docs/API_SPEC.md](docs/API_SPEC.md)             | How the frontend consumes the API contract    |
 | [docs/DESIGN_SYSTEM.md](docs/DESIGN_SYSTEM.md)   | Tokens, typography, motion, layout rules      |
 | [docs/SECURITY.md](docs/SECURITY.md)             | Security controls and how to report a problem |
+| [docs/deployment.md](docs/deployment.md)         | Docker image, release, environment, Nginx     |
 | [docs/PROGRESS.md](docs/PROGRESS.md)             | Build phases and their status                 |
 | [docs/ADR/](docs/ADR/)                           | Architecture decision records                 |
 | [CONTRIBUTING.md](CONTRIBUTING.md)               | Branches, commits and pull requests           |
