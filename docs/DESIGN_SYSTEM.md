@@ -8,8 +8,7 @@ hard-coded hex value or font name in a component is a review finding.
 
 ## Colour
 
-Starting values from PROJECT_PLAN.md §6.1. Phase 8 builds the full 50–950 ramps around them with the
-ui-ux-pro-max skill and re-checks contrast.
+Starting values from the brand brief. Phase 8 builds the full 50–950 ramps around them and re-checks contrast.
 
 | Token                  | Hex       | Use                                      |
 | ---------------------- | --------- | ---------------------------------------- |
@@ -49,7 +48,7 @@ All Google Fonts, self-hosted through `next/font/google`. The font stack switche
 
 - Line height: 1.7 for Bangla text, 1.55 for English. Bangla conjuncts (যুক্তাক্ষর) clip at tighter values.
 - A Bangla headline is not the English one with a different font. Copy is written per locale.
-- Phase 8 verifies pairing and contrast with the ui-ux-pro-max skill.
+- Phase 8 verifies the font pairing and contrast against WCAG AA.
 
 ## Spacing, radius, elevation
 
@@ -82,9 +81,9 @@ Admin: DataTable, KPI card, ChartCard, StatusPill, MoneyInput (৳), DateRangePi
 Primitives (`components/ui`): button, input, select, segmented control, drawer, dialog, toast, badge, skeleton,
 tabs, carousel. They start from shadcn/ui and are restyled to these tokens.
 
-## Rules against the "AI-generated" look
+## Rules against the generic template look
 
-These come from PROJECT_PLAN.md §6.3 and are enforced in review by `ui-designer` and `code-reviewer`.
+These are part of the brand brief and are checked in every UI review.
 
 1. No purple or blue gradients, no glassmorphism cards, no centred-everything hero, no emoji used as icons.
    Icons are Phosphor (duotone).
@@ -102,8 +101,5 @@ These come from PROJECT_PLAN.md §6.3 and are enforced in review by `ui-designer
 
 ## Tooling
 
-- `ui-ux-pro-max` skill at `.claude/skills/ui-ux-pro-max/`: the `ui-designer` agent runs it before every new
-  screen for palette, typography and UX checks, for example
-  `python3 .claude/skills/ui-ux-pro-max/scripts/search.py "catering menu" --domain ux`.
-- 21st.dev and kokonutui components arrive through `npx shadcn add <url>`.
-- Playwright MCP screenshots at 375 px and 1440 px are reviewed for every UI phase (MCP server added in Phase 8).
+- Components from 21st.dev and kokonutui arrive through `npx shadcn add <url>` and are restyled before use.
+- Every UI change is checked in a browser at 375 px and 1440 px, in both languages.

@@ -34,8 +34,6 @@ Thumbs.db
 .vscode/*
 !.vscode/extensions.json
 
-# Claude Code per-user settings
-.claude/settings.local.json
 
 # Python bytecode from the ui-ux-pro-max skill scripts
 __pycache__/

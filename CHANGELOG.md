@@ -7,8 +7,11 @@ Versions follow [Semantic Versioning](https://semver.org/); v1.0.0 is tagged at 
 
 ### Added
 
-- Phase 1: project plan, business rules, ADRs 0001–0002, progress tracker and phase-01 plan in `docs/`.
-- Phase 1: CLAUDE.md, Claude Code subagents, `/phase`, `/review` and `/ship` commands, project permissions.
+- Phase 1: business rules, ADRs 001–002 and the progress tracker in `docs/`.
 - Phase 1: Prettier, Husky, lint-staged and commitlint; CI, CodeQL and Dependabot workflows; PR and issue templates.
 - Phase 1: pnpm 12.15.0 with exact version pinning, Node 24.22.1 LTS.
-- Phase 1: ui-ux-pro-max design skill in `.claude/skills/` (2.15.0).
+
+### Changed
+
+- Documentation restructured: requirements in `docs/SRS.md`, plus `ARCHITECTURE.md`, `API_SPEC.md` and
+  `SECURITY.md`; decision records moved to `docs/ADR/` and renumbered 001, 002.

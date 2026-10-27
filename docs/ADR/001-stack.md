@@ -1,4 +1,4 @@
-# 0001. Frontend stack and pinned versions
+# 001. Frontend stack and pinned versions
 
 - Status: Accepted
 - Date: 2026-10-27
@@ -7,7 +7,7 @@
 
 The site is a bilingual (bn default, en) catering storefront: menu pages that must rank in search, a dala
 size picker, cart and checkout without online delivery charge, order tracking, and an admin ERP with dense
-tables, charts and Excel-like grids. Types for API calls come from the backend's OpenAPI document (ADR 0002).
+tables, charts and Excel-like grids. Types for API calls come from the backend's OpenAPI document (ADR 002).
 The brand must not look like a generated template (docs/DESIGN_SYSTEM.md).
 
 ## Decision
@@ -26,7 +26,6 @@ Phase 1 are installed now; the rest are the target for the phase that installs t
 | Formatting         | prettier                                                                 | 3.9.10                                      | Phase 1      |
 | Git hooks          | husky / lint-staged                                                      | 9.1.7 / 17.6.0                              | Phase 1      |
 | Commit lint        | @commitlint/cli, @commitlint/config-conventional                         | 21.2.4                                      | Phase 1      |
-| Design skill       | ui-ux-pro-max (via ui-ux-pro-max-cli)                                    | 2.15.0                                      | Phase 1      |
 | Language           | typescript                                                               | 6.0.3                                       | Phase 8      |
 | Lint               | eslint / eslint-config-next / typescript-eslint / eslint-config-prettier | 9.39.5 / 16.4.3 / 8.72.1 / 10.1.8           | Phase 8      |
 | Framework          | next                                                                     | 16.4.3                                      | Phase 8      |
@@ -52,10 +51,6 @@ Phase 1 are installed now; the rest are the target for the phase that installs t
   the react, jsx-a11y and import plugins pulled in by eslint-config-next stop at `^9`. The backend, without
   those plugins, uses ESLint 10. Move when eslint-config-next supports 10.
 - **Node 24, not 26.** 26 is the Current line and not LTS yet.
-- **Only the `ui-ux-pro-max` skill is kept.** `npx ui-ux-pro-max-cli@2.15.0 init --ai claude` (the README's
-  project-local install) also writes `banner-design`, `brand`, `design`, `design-system`, `slides` and
-  `ui-styling`. They were removed: they are outside the plan, some call the Gemini API, and every installed
-  skill adds to each session's context. Re-run the installer to update, then remove them again.
 - **`motion`, not `framer-motion`.** The plan says framer-motion; both names publish 14.6.0 and `motion` is the
   current package name. Import from `motion/react`.
 

@@ -213,7 +213,7 @@ create PURCHASE stock movements.
 
 ## 5. Open questions
 
-Translated from PROJECT_PLAN.md §10. Answer before Phase 3 (seed) and Phase 6 (orders).
+From the original project plan. Answer before Phase 3 (seed) and Phase 6 (orders).
 
 - [ ] Real price of every dala for 2/3/4/6/8/10 persons, and what each contains.
 - [ ] Program Menu Basic / Standard / Premium: items, per-head price, minimum guests.

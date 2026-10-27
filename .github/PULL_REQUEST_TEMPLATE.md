@@ -1,6 +1,6 @@
 ## Phase
 
-Phase NN: <name>. Plan: `docs/phases/phase-NN.md`
+Phase NN: <name>, or "none" for a fix or chore.
 
 ## Summary
 
@@ -20,6 +20,6 @@ Commands run and results. New or changed tests.
 - [ ] Behaviour matches `docs/business-rules.md`; no invented prices or menu items
 - [ ] Tests cover the new behaviour
 - [ ] i18n keys in bn and en (frontend) / Swagger updated and `docs/api/openapi.json` regenerated (backend)
-- [ ] New dependencies recorded in `docs/adr/`
+- [ ] New dependencies recorded in `docs/ADR/`
 - [ ] `docs/PROGRESS.md` and `CHANGELOG.md` updated
-- [ ] code-reviewer run; no open blocker or major findings
+- [ ] Reviewed; no open blocking or major findings
