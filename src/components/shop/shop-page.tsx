@@ -9,16 +9,20 @@ import { EmptyState } from '@/components/ui/empty-state';
 import { Pagination } from '@/components/ui/pagination';
 import { Link } from '@/i18n/navigation';
 import type { Locale } from '@/i18n/routing';
-import { getProducts } from '@/lib/api/catalog';
+import { getProducts, type ProductSummary } from '@/lib/api/catalog';
 import { getCategories } from '@/lib/api/public';
 import { Routes } from '@/lib/routes';
-import { hrefWith, type ShopFilters } from '@/lib/shop-filters';
+import { DEFAULT_FILTERS, hrefWith, type ShopFilters } from '@/lib/shop-filters';
 
+import { CategoryPromo } from './category-promo';
 import { CategoryStrip } from './category-strip';
 import { ProductGrid } from './product-grid';
 import { ShopFiltersPanel } from './shop-filters-panel';
 import { ResultsFrame, ShopNavProvider } from './shop-nav';
 import { ShopToolbar } from './shop-toolbar';
+
+// A category with fewer dishes than this also shows favourites from the others, so the page is never half empty.
+const SHORT_LISTING = 6;
 
 interface ShopPageProps {
   locale: Locale;
@@ -45,6 +49,17 @@ export async function ShopPage({
     getCategories(locale),
   ]);
   const showPersons = category === null || category.isDala;
+  const lastPage = page.meta.page >= page.meta.totalPages;
+  const short = category !== null && page.meta.total > 0 && page.meta.total < SHORT_LISTING;
+  const more: ProductSummary[] = short
+    ? ((
+        await getProducts(locale, { ...DEFAULT_FILTERS, sort: 'popular', pageSize: 12 }).catch(
+          () => null,
+        )
+      )?.data
+        .filter((product) => product.category.slug !== category.slug)
+        .slice(0, 3) ?? [])
+    : [];
   const crumbs = [
     { label: t('home'), href: Routes.home },
     ...(category ? [{ label: t('title'), href: Routes.shop }] : []),
@@ -82,7 +97,16 @@ export async function ShopPage({
                   }
                 />
               ) : (
-                <ProductGrid products={page.data} view={filters.view} persons={filters.persons} />
+                <ProductGrid
+                  products={page.data}
+                  view={filters.view}
+                  persons={filters.persons}
+                  trailing={
+                    category && lastPage ? (
+                      <CategoryPromo locale={locale} isDala={category.isDala} />
+                    ) : undefined
+                  }
+                />
               )}
             </ResultsFrame>
             <div className="flex justify-center">
@@ -92,6 +116,18 @@ export async function ShopPage({
                 hrefFor={(n) => hrefWith(pathname, { ...filters, page: n })}
               />
             </div>
+            {more.length > 0 ? (
+              <section aria-labelledby="more-to-try" className="mt-6 flex flex-col gap-5">
+                <header className="flex flex-col gap-1">
+                  <h2 id="more-to-try" className="text-2xl font-semibold">
+                    {t('promo.moreTitle')}
+                  </h2>
+                  <p className="text-ink-muted">{t('promo.moreIntro')}</p>
+                  <AlpanaDivider className="mt-1 max-w-40 opacity-70" />
+                </header>
+                <ProductGrid products={more} />
+              </section>
+            ) : null}
           </div>
         </div>
       </ShopNavProvider>

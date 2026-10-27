@@ -41,6 +41,18 @@
       "buyNow": "Buy now",
       "details": "See details",
       "from": "From {price}"
+    },
+    "promo": {
+      "dalaEyebrow": "For the whole family",
+      "dalaTitle": "Everyone's meal on one tray",
+      "dalaBody": "Dalas for 2 to 10 people — meat, polao and bhorta together, priced per person.",
+      "dalaAction": "See the dalas",
+      "menuEyebrow": "Hosting an event?",
+      "menuTitle": "Weddings, aqiqah, office parties",
+      "menuBody": "Tell us the guest count and see the cost up front on the program menu.",
+      "menuAction": "See the program menu",
+      "moreTitle": "More to try",
+      "moreIntro": "The favourites from other categories."
     }
   },
   "productPage": {
