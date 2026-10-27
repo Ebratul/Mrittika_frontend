@@ -1905,7 +1905,7 @@ export interface paths {
         put?: never;
         /**
          * Sign in with the SMS code
-         * @description Creates the customer on first sign-in. Returns a 30-minute access token (audience customer) and sets the httpOnly refresh cookie mcs_crt.
+         * @description Creates the customer on first sign-in. Returns a 30-minute access token (audience customer) and sets the httpOnly refresh cookie mcs_crt plus the session hint cookie mcs_customer (value 1, Path=/, grants nothing).
          */
         post: operations["CustomerAuthController_verify_v1"];
         delete?: never;
@@ -1925,7 +1925,7 @@ export interface paths {
         put?: never;
         /**
          * End this device session
-         * @description Revokes the refresh cookie session and clears it.
+         * @description Revokes the refresh cookie session and clears it together with its session hint cookie.
          */
         post: operations["AuthController_logout_v1"];
         delete?: never;
@@ -1982,7 +1982,7 @@ export interface paths {
         put?: never;
         /**
          * New access token from the refresh cookie
-         * @description Reads mcs_rt (subject staff) or mcs_crt (subject customer), rotates it and returns a new access token. Presenting an already-rotated token revokes the whole session family.
+         * @description Reads mcs_rt (subject staff) or mcs_crt (subject customer), rotates it and returns a new access token; the matching hint cookie (mcs_staff or mcs_customer) is renewed with it, and both are cleared when the refresh fails. Presenting an already-rotated token revokes the whole session family.
          */
         post: operations["AuthController_refresh_v1"];
         delete?: never;
@@ -2022,7 +2022,7 @@ export interface paths {
         put?: never;
         /**
          * Staff sign-in
-         * @description Returns a 15-minute access token and sets the httpOnly refresh cookie mcs_rt. Failures are always INVALID_CREDENTIALS; repeated failures back off with 429 TOO_MANY_ATTEMPTS and Retry-After.
+         * @description Returns a 15-minute access token and sets the httpOnly refresh cookie mcs_rt plus the session hint cookie mcs_staff (value 1, Path=/, grants nothing). Failures are always INVALID_CREDENTIALS; repeated failures back off with 429 TOO_MANY_ATTEMPTS and Retry-After.
          */
         post: operations["AuthController_staffLogin_v1"];
         delete?: never;
@@ -2231,6 +2231,70 @@ export interface paths {
         put?: never;
         post?: never;
         delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/customers/me/wishlist": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * My wishlist, most recently saved first
+         * @description Product cards as in the catalogue listing. Products that are hidden or removed are left out.
+         */
+        get: operations["CustomerMeController_listWishlist_v1"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/customers/me/wishlist/merge": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /**
+         * Merge the device wishlist into my account
+         * @description Called after sign-in with the product ids saved in the browser (at most 100). Existing products are added, unknown ids are skipped, and the merged list is returned.
+         */
+        post: operations["CustomerMeController_mergeWishlist_v1"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/customers/me/wishlist/{productId}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        /**
+         * Save a product to my wishlist
+         * @description Idempotent: saving a product that is already saved changes nothing.
+         */
+        put: operations["CustomerMeController_addToWishlist_v1"];
+        post?: never;
+        /**
+         * Remove a product from my wishlist
+         * @description Idempotent: removing a product that is not saved also answers 204.
+         */
+        delete: operations["CustomerMeController_removeFromWishlist_v1"];
         options?: never;
         head?: never;
         patch?: never;
@@ -15713,7 +15777,7 @@ export interface operations {
             };
         };
         responses: {
-            /** @description Signed in; mcs_crt cookie set */
+            /** @description Signed in; mcs_crt and mcs_customer cookies set */
             200: {
                 headers: {
                     [name: string]: unknown;
@@ -16067,7 +16131,7 @@ export interface operations {
             };
         };
         responses: {
-            /** @description Signed in; mcs_rt cookie set */
+            /** @description Signed in; mcs_rt and mcs_staff cookies set */
             200: {
                 headers: {
                     [name: string]: unknown;
@@ -17137,6 +17201,297 @@ export interface operations {
             };
             /** @description NOT_FOUND (also for orders of other customers) */
             404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+        };
+    };
+    CustomerMeController_listWishlist_v1: {
+        parameters: {
+            query?: {
+                /** @description Language of resolved fields; English falls back to Bangla */
+                locale?: "bn" | "en";
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Saved products */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        category: {
+                            /** Format: uuid */
+                            id: string;
+                            /** @example ডালা */
+                            name: string;
+                            /** @example ডালা */
+                            nameBn: string;
+                            /** @example Dala */
+                            nameEn: string | null;
+                            /** @example dala */
+                            slug: string;
+                        };
+                        compareAtPrice: string | null;
+                        /** Format: uuid */
+                        id: string;
+                        image: {
+                            alt: string | null;
+                            /** @example 1067 */
+                            height: number;
+                            /** Format: uuid */
+                            id: string;
+                            /** @example http://localhost:9010/mrittika-media/products/0196…/0196…/800.webp */
+                            url: string;
+                            variants: {
+                                url: string;
+                                /** @example 800 */
+                                width: number;
+                            }[];
+                            /**
+                             * @description Width of the largest variant
+                             * @example 1600
+                             */
+                            width: number;
+                        } | null;
+                        isFeatured: boolean;
+                        isHot: boolean;
+                        /** @enum {string} */
+                        kind: "DALA" | "ITEM" | "COMBO";
+                        /** @example বিফ শাহী ডালা */
+                        name: string;
+                        /** @example বিফ শাহী ডালা */
+                        nameBn: string;
+                        /** @example Beef Shahi Dala */
+                        nameEn: string | null;
+                        /** @example 1000.00 */
+                        priceFrom: string | null;
+                        /** @example beef-shahi-dala */
+                        slug: string;
+                        /** @enum {string} */
+                        stockStatus: "IN_STOCK" | "OUT_OF_STOCK" | "PREORDER";
+                        variants: {
+                            /** Format: uuid */
+                            id: string;
+                            /** @example ৬ জনের */
+                            label: string;
+                            /** @example ৬ জনের */
+                            labelBn: string;
+                            /** @example 6 persons */
+                            labelEn: string | null;
+                            /** @example 6 */
+                            persons: number;
+                            /** @example 3000.00 */
+                            price: string;
+                        }[];
+                    }[];
+                };
+            };
+            /** @description VALIDATION_FAILED */
+            400: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+            /** @description UNAUTHORIZED or TOKEN_INVALID (customer token required) */
+            401: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+        };
+    };
+    CustomerMeController_mergeWishlist_v1: {
+        parameters: {
+            query?: {
+                /** @description Language of resolved fields; English falls back to Bangla */
+                locale?: "bn" | "en";
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": {
+                    /**
+                     * @description Product ids saved on the device; unknown or hidden products are skipped
+                     * @example [
+                     *       "01970000-0000-7000-8000-000000000001"
+                     *     ]
+                     */
+                    productIds: string[];
+                };
+            };
+        };
+        responses: {
+            /** @description Merged wishlist */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        category: {
+                            /** Format: uuid */
+                            id: string;
+                            /** @example ডালা */
+                            name: string;
+                            /** @example ডালা */
+                            nameBn: string;
+                            /** @example Dala */
+                            nameEn: string | null;
+                            /** @example dala */
+                            slug: string;
+                        };
+                        compareAtPrice: string | null;
+                        /** Format: uuid */
+                        id: string;
+                        image: {
+                            alt: string | null;
+                            /** @example 1067 */
+                            height: number;
+                            /** Format: uuid */
+                            id: string;
+                            /** @example http://localhost:9010/mrittika-media/products/0196…/0196…/800.webp */
+                            url: string;
+                            variants: {
+                                url: string;
+                                /** @example 800 */
+                                width: number;
+                            }[];
+                            /**
+                             * @description Width of the largest variant
+                             * @example 1600
+                             */
+                            width: number;
+                        } | null;
+                        isFeatured: boolean;
+                        isHot: boolean;
+                        /** @enum {string} */
+                        kind: "DALA" | "ITEM" | "COMBO";
+                        /** @example বিফ শাহী ডালা */
+                        name: string;
+                        /** @example বিফ শাহী ডালা */
+                        nameBn: string;
+                        /** @example Beef Shahi Dala */
+                        nameEn: string | null;
+                        /** @example 1000.00 */
+                        priceFrom: string | null;
+                        /** @example beef-shahi-dala */
+                        slug: string;
+                        /** @enum {string} */
+                        stockStatus: "IN_STOCK" | "OUT_OF_STOCK" | "PREORDER";
+                        variants: {
+                            /** Format: uuid */
+                            id: string;
+                            /** @example ৬ জনের */
+                            label: string;
+                            /** @example ৬ জনের */
+                            labelBn: string;
+                            /** @example 6 persons */
+                            labelEn: string | null;
+                            /** @example 6 */
+                            persons: number;
+                            /** @example 3000.00 */
+                            price: string;
+                        }[];
+                    }[];
+                };
+            };
+            /** @description VALIDATION_FAILED: more than 100 ids, an id that is not a uuid, unknown fields */
+            400: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+            /** @description UNAUTHORIZED or TOKEN_INVALID (customer token required) */
+            401: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+        };
+    };
+    CustomerMeController_addToWishlist_v1: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                productId: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Saved */
+            204: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+            /** @description UNAUTHORIZED or TOKEN_INVALID (customer token required) */
+            401: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+            /** @description NOT_FOUND: unknown, hidden or removed product */
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+        };
+    };
+    CustomerMeController_removeFromWishlist_v1: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                productId: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Removed */
+            204: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+            /** @description UNAUTHORIZED or TOKEN_INVALID (customer token required) */
+            401: {
                 headers: {
                     [name: string]: unknown;
                 };
