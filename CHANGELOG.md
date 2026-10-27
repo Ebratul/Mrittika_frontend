@@ -16,6 +16,18 @@ Versions follow [Semantic Versioning](https://semver.org/); v1.0.0 is tagged at 
 - Phase 13: bookings list and month calendar with quote, confirm with advance, complete and cancel; rider view for
   today's deliveries (call, map, collect cash, delivered); kitchen queue; customers with profile, notes, orders,
   lifetime value, due and block/unblock.
+- Phase 11: cart drawer from the header (sizes such as "৪ জনের", quantity, remove, subtotal and the delivery-charge
+  note); `/cart` now leads to checkout.
+- Phase 11: `/checkout` in four URL-addressable steps (contact, delivery, payment, review): BD phone normalisation,
+  delivery areas from the API, date and time slots from the lead time and same-day setting on Dhaka time, cash on
+  delivery or bKash/Nagad with the merchant numbers from site settings (off while not set) and a TrxID, a server
+  quote before ordering with a changed-price diff the customer accepts, and an Idempotency-Key per attempt.
+- Phase 11: `/order/[orderNo]` after checkout (status timeline, lines, delivery charge pending, WhatsApp and
+  tracking links) and `/track` by order number and phone with delivery charge, discount, total, paid and due.
+- Phase 11: `/account` after OTP sign-in with orders and reorder, `/account/orders/[orderNo]`, saved addresses,
+  the account wishlist (the device list is merged on sign-in and mirrored while signed in) and the profile.
+- Phase 11: analytics hooks (view_item, add_to_cart, begin_checkout, purchase) behind a no-op adapter.
+
 - Phase 15: production Docker image (standalone server, non-root, healthcheck) and a release workflow that pushes
   it to GHCR on `v*` tags.
 - Phase 15: web app manifest and app icons drawn from the clay-pot mark; bilingual root error boundary.

@@ -10,6 +10,7 @@ import { QuantityStepper } from '@/components/ui/quantity-stepper';
 import { SegmentedControl } from '@/components/ui/segmented-control';
 import { Textarea } from '@/components/ui/textarea';
 import type { Locale } from '@/i18n/routing';
+import { track } from '@/lib/analytics';
 import type { ProductDetail } from '@/lib/api/catalog';
 import { cn } from '@/lib/cn';
 import { formatTaka } from '@/lib/format';
@@ -56,6 +57,14 @@ export function PurchasePanel({
   const [buttonRef, past] = useScrolledPast<HTMLDivElement>();
   const price = displayPaisa(variant, product.priceFrom ?? product.basePrice);
   const available = product.stockStatus !== 'OUT_OF_STOCK' && price !== null;
+
+  const viewedPrice = displayPaisa(
+    pickVariant(product.variants, initialPersons),
+    product.priceFrom ?? product.basePrice,
+  );
+  useEffect(() => {
+    track('view_item', { productId: product.id, slug: product.slug, pricePaisa: viewedPrice });
+  }, [product.id, product.slug, viewedPrice]);
 
   function add() {
     if (price === null) return;
