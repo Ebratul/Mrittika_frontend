@@ -42,6 +42,7 @@ Phase 1 and Phase 8 are installed; later ones are re-checked by the phase that i
 | QR code            | uqr                                                                      | 0.1.3                                       | Phase 9      |
 | State              | zustand                                                                  | 5.0.16                                      | Phase 10     |
 | Tables / charts    | @tanstack/react-table / recharts                                         | 9.3.1 / 3.10.1                              | Phase 12     |
+| Drag to reorder    | @dnd-kit/core / @dnd-kit/sortable                                        | 6.3.1 / 10.0.0                              | Phase 12     |
 | Unit tests         | vitest / @vitejs/plugin-react / jsdom / @testing-library/react           | 5.0.5 / 6.1.2 / 30.1.3 / 16.3.3             | Phase 8      |
 | API mocks          | msw                                                                      | 3.0.3                                       | Phase 8      |
 | E2E / a11y         | @playwright/test / @axe-core/playwright                                  | 1.64.1 / 4.14.0                             | Phase 8      |
@@ -65,6 +66,11 @@ Phase 1 and Phase 8 are installed; later ones are re-checked by the phase that i
 - **`uqr` for the business card's QR code.** It only encodes: the page draws the returned module grid as an SVG
   path on the server, so no QR script reaches the browser. No dependencies, typed, MIT; `qrcode` would bring
   `pngjs` and `yargs` for features the site does not use.
+- **TanStack Table 9**: the v9 API (`useTable` with `tableFeatures`); the admin DataTable registers only row
+  sorting and row selection, and the API does pagination, sorting and search.
+- **@dnd-kit for reordering, no command-menu package.** dnd-kit gives pointer, touch and keyboard dragging with
+  screen-reader announcements for categories, slides and images. `cmdk` was not added: it pulls in Radix Dialog,
+  which the native-`<dialog>` primitives avoid, so the ⌘K palette is a WAI-ARIA combobox on the existing Dialog.
 - **Node 24, not 26.** 26 is the Current line and not LTS yet.
 - **`motion`, not `framer-motion`.** The plan says framer-motion; both names publish 14.6.0 and `motion` is the
   current package name. Import from `motion/react`.

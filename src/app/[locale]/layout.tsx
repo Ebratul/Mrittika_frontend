@@ -5,6 +5,7 @@ import { NextIntlClientProvider } from 'next-intl';
 import { getTranslations } from 'next-intl/server';
 import type { ReactNode } from 'react';
 
+import { HideInAdmin } from '@/components/admin/hide-in-admin';
 import { Providers } from '@/components/providers';
 import { FloatingContact } from '@/components/site/floating-contact';
 import { SiteFooter } from '@/components/site/site-footer';
@@ -62,13 +63,21 @@ export default async function LocaleLayout({ children, params }: LayoutProps) {
             >
               {t('skipToContent')}
             </a>
-            <TopBar phone={phone} />
-            <SiteHeader categories={categories} />
+            <HideInAdmin>
+              <TopBar phone={phone} />
+              <SiteHeader categories={categories} />
+            </HideInAdmin>
             <main id="main" tabIndex={-1} className="flex-1 focus:outline-none">
               {children}
             </main>
-            <SiteFooter profile={profile} categories={categories} year={new Date().getFullYear()} />
-            <FloatingContact phone={phone} whatsapp={profile?.whatsapp ?? null} />
+            <HideInAdmin>
+              <SiteFooter
+                profile={profile}
+                categories={categories}
+                year={new Date().getFullYear()}
+              />
+              <FloatingContact phone={phone} whatsapp={profile?.whatsapp ?? null} />
+            </HideInAdmin>
           </Providers>
         </NextIntlClientProvider>
       </body>
