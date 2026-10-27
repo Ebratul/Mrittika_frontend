@@ -7,6 +7,11 @@ Versions follow [Semantic Versioning](https://semver.org/); v1.0.0 is tagged at 
 
 ### Added
 
+- Shop listings: a compact four-across grid beside the grid and list views, an inline "দেখান: ৯ / ১২ / ১৮ / ২৪"
+  page-size picker, and a quick view that opens a dish with its sizes, price and buttons without leaving the list.
+- Product cards: stock status in words and an icon on every card, wishlist and quick view in the photo corner.
+- Dala cards: tapping the chosen size again, or "বাদ দিন", clears it; the card then shows the "from" price and
+  waits for a size before adding to the cart.
 - Phase 10: `/shop`, `/category/[slug]` and `/search` with a category strip, filters (party size, in stock, popular,
   price), sort, page size, grid/list view, all kept in the URL; skeletons, empty state and pagination.
 - Phase 10: product cards and `/product/[slug]` with the dala size picker (২–১০ জনের, approximate per-person price),

@@ -11,7 +11,7 @@ import { IconButton } from './icon-button';
 export type OverlayPlacement = 'center' | 'start' | 'end' | 'bottom';
 
 const PLACEMENT: Record<OverlayPlacement, string> = {
-  center: 'm-auto w-[min(32rem,calc(100vw-2rem))] rounded-md',
+  center: 'm-auto rounded-md',
   start: 'my-0 mr-auto ml-0 h-dvh max-h-dvh w-[min(22rem,88vw)]',
   end: 'my-0 mr-0 ml-auto h-dvh max-h-dvh w-[min(24rem,92vw)]',
   bottom: 'mx-auto mt-auto mb-0 max-h-[85dvh] w-full max-w-2xl rounded-t-md',
@@ -23,6 +23,8 @@ export interface OverlayProps {
   title: string;
   children: ReactNode;
   footer?: ReactNode;
+  /** A centred dialog with room for a photo beside its text. */
+  wide?: boolean;
 }
 
 /**
@@ -35,6 +37,7 @@ export function Overlay({
   title,
   children,
   footer,
+  wide = false,
   placement,
 }: OverlayProps & { placement: OverlayPlacement }) {
   const t = useTranslations('common');
@@ -61,6 +64,8 @@ export function Overlay({
         'flex-col bg-surface p-0 text-ink shadow-overlay open:flex',
         'max-w-none overflow-hidden backdrop:bg-earth-950/45',
         PLACEMENT[placement],
+        placement === 'center' &&
+          (wide ? 'w-[min(56rem,calc(100vw-2rem))]' : 'w-[min(32rem,calc(100vw-2rem))]'),
       )}
     >
       <div className="flex items-center justify-between gap-4 border-b border-line py-2 pr-2 pl-5">

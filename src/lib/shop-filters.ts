@@ -5,7 +5,8 @@
 export const PAGE_SIZES = [9, 12, 18, 24] as const;
 export const SORTS = ['default', 'price_asc', 'price_desc', 'newest', 'popular'] as const;
 export const PERSON_COUNTS = [2, 3, 4, 6, 8, 10] as const;
-export const VIEWS = ['grid', 'list'] as const;
+/** grid: three across; compact: four smaller cards across; list: one wide row per dish. */
+export const VIEWS = ['grid', 'compact', 'list'] as const;
 
 /** The API refuses later pages; a hand-edited URL beyond it starts again at page 1. */
 const MAX_PAGE = 10_000;

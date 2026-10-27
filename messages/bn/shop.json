@@ -40,7 +40,11 @@
       "perPerson": "প্রতি জন প্রায় {price}",
       "buyNow": "এখনই কিনুন",
       "details": "বিস্তারিত দেখুন",
-      "from": "{price} থেকে"
+      "from": "{price} থেকে",
+      "quickView": "এক নজরে দেখুন",
+      "fullDetails": "পুরো বিবরণ দেখুন",
+      "chooseSize": "সাইজ বেছে নিন",
+      "clearSize": "বাদ দিন"
     },
     "promo": {
       "dalaEyebrow": "পুরো পরিবারের জন্য",
@@ -53,7 +57,9 @@
       "menuAction": "প্রোগ্রাম ম্যানু দেখুন",
       "moreTitle": "আরও খেয়ে দেখুন",
       "moreIntro": "অন্য ক্যাটাগরি থেকে যেগুলো সবচেয়ে বেশি চলে।"
-    }
+    },
+    "show": "দেখান",
+    "compact": "ছোট গ্রিডে দেখুন"
   },
   "productPage": {
     "gallery": "ছবি",

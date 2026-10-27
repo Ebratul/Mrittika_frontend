@@ -1,65 +1,70 @@
 'use client';
 
-import { RowsIcon, SquaresFourIcon } from '@phosphor-icons/react/ssr';
+import { CaretDownIcon, GridNineIcon, RowsIcon, SquaresFourIcon } from '@phosphor-icons/react/ssr';
 import { useFormatter, useTranslations } from 'next-intl';
+import { Fragment, useId } from 'react';
 
 import { cn } from '@/lib/cn';
-import { PAGE_SIZES, type PageSize, type Sort, SORTS, type View } from '@/lib/shop-filters';
+import { PAGE_SIZES, type Sort, SORTS, type View } from '@/lib/shop-filters';
 
 import { useShopNav } from './shop-nav';
 
-const selectClass =
-  'min-h-11 rounded-md border border-line-strong bg-surface px-3 text-sm font-medium text-ink focus-visible:border-primary';
+// Ordered as the layouts get denser: one dish per row, three across, four across.
+const VIEW_ICONS = [
+  ['list', RowsIcon],
+  ['grid', SquaresFourIcon],
+  ['compact', GridNineIcon],
+] as const satisfies readonly (readonly [View, unknown])[];
 
 /** Sort, page size and layout: how the results are shown, not which ones. */
 export function ShopToolbar({ total }: { total: number }) {
   const t = useTranslations('shop');
   const format = useFormatter();
+  const sortId = useId();
   const { filters, change } = useShopNav();
   return (
-    <div className="flex flex-wrap items-center gap-x-4 gap-y-3">
-      <p className="mr-auto text-sm text-ink-muted" aria-live="polite">
+    <div className="flex flex-wrap items-center gap-x-6 gap-y-3 rounded-md border border-line bg-surface px-4 py-3 shadow-[0_4px_14px_-12px_rgb(46_33_26/0.3)]">
+      <p className="mr-auto text-sm font-medium text-ink-muted" aria-live="polite">
         {t('results', { count: total })}
       </p>
-      <label className="flex items-center gap-2 text-sm text-ink-muted">
-        {t('sort')}
-        <select
-          value={filters.sort}
-          onChange={(event) => {
-            change({ sort: event.target.value as Sort });
-          }}
-          className={selectClass}
-        >
-          {SORTS.map((sort) => (
-            <option key={sort} value={sort}>
-              {t(`sortOptions.${sort}`)}
-            </option>
-          ))}
-        </select>
-      </label>
-      <label className="flex items-center gap-2 text-sm text-ink-muted">
-        {t('pageSize')}
-        <select
-          value={filters.pageSize}
-          onChange={(event) => {
-            change({ pageSize: Number(event.target.value) as PageSize });
-          }}
-          className={selectClass}
-        >
-          {PAGE_SIZES.map((size) => (
-            <option key={size} value={size}>
-              {format.number(size)}
-            </option>
-          ))}
-        </select>
-      </label>
+
       <div
         role="group"
-        aria-label={t('view')}
-        className="flex rounded-md border border-line-strong bg-surface p-0.5"
+        aria-label={t('pageSize')}
+        className="flex items-center gap-1 text-sm text-ink-muted"
       >
-        {(['grid', 'list'] as const satisfies readonly View[]).map((view) => {
-          const Icon = view === 'grid' ? SquaresFourIcon : RowsIcon;
+        <span aria-hidden className="mr-1 font-semibold text-ink">
+          {t('show')}:
+        </span>
+        {PAGE_SIZES.map((size, index) => {
+          const on = filters.pageSize === size;
+          return (
+            <Fragment key={size}>
+              {index > 0 ? (
+                <span aria-hidden className="text-line-strong">
+                  /
+                </span>
+              ) : null}
+              <button
+                type="button"
+                aria-pressed={on}
+                onClick={() => {
+                  change({ pageSize: size });
+                }}
+                className={cn(
+                  'inline-flex min-h-11 min-w-8 items-center justify-center rounded-sm px-1 tabular transition-colors duration-200 ease-calm',
+                  on ? 'font-bold text-ink' : 'hover:text-primary',
+                )}
+              >
+                {format.number(size)}
+              </button>
+            </Fragment>
+          );
+        })}
+      </div>
+
+      <div role="group" aria-label={t('view')} className="flex items-center gap-0.5">
+        {VIEW_ICONS.map(([view, Icon]) => {
           const on = filters.view === view;
           return (
             <button
@@ -72,14 +77,40 @@ export function ShopToolbar({ total }: { total: number }) {
                 change({ view });
               }}
               className={cn(
-                'inline-flex size-10 items-center justify-center rounded-sm transition-colors duration-200 ease-calm',
-                on ? 'bg-primary text-on-primary' : 'text-ink hover:bg-tint',
+                'inline-flex size-11 items-center justify-center rounded-sm transition-colors duration-200 ease-calm',
+                on ? 'bg-tint text-primary' : 'text-ink-muted hover:bg-tint hover:text-ink',
               )}
             >
-              <Icon aria-hidden weight="duotone" className="size-5" />
+              <Icon aria-hidden weight={on ? 'fill' : 'regular'} className="size-6" />
             </button>
           );
         })}
+      </div>
+
+      <div className="flex items-center gap-2">
+        <label htmlFor={sortId} className="text-sm font-semibold text-ink">
+          {t('sort')}
+        </label>
+        <div className="relative">
+          <select
+            id={sortId}
+            value={filters.sort}
+            onChange={(event) => {
+              change({ sort: event.target.value as Sort });
+            }}
+            className="min-h-11 min-w-48 appearance-none rounded-md border border-line-strong bg-surface py-2 pr-10 pl-3 text-sm font-medium text-ink transition-colors duration-200 ease-calm hover:border-primary focus-visible:border-primary"
+          >
+            {SORTS.map((sort) => (
+              <option key={sort} value={sort}>
+                {t(`sortOptions.${sort}`)}
+              </option>
+            ))}
+          </select>
+          <CaretDownIcon
+            aria-hidden
+            className="pointer-events-none absolute top-1/2 right-3 size-4 -translate-y-1/2 text-ink-muted"
+          />
+        </div>
       </div>
     </div>
   );

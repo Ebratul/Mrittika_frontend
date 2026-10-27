@@ -8,6 +8,8 @@ interface SegmentedControlProps<T extends string> {
   options: readonly { value: T; label: string }[];
   value: T;
   onChange: (value: T) => void;
+  /** Lets choosing the selected option again clear it; a radio cannot be unchecked on its own. */
+  onClear?: () => void;
   className?: string;
 }
 
@@ -18,6 +20,7 @@ export function SegmentedControl<T extends string>({
   options,
   value,
   onChange,
+  onClear,
   className,
 }: SegmentedControlProps<T>) {
   return (
@@ -41,6 +44,10 @@ export function SegmentedControl<T extends string>({
               checked={option.value === value}
               onChange={() => {
                 onChange(option.value);
+              }}
+              // A click on the checked radio fires no change event, so the second tap is caught here.
+              onClick={() => {
+                if (onClear && option.value === value) onClear();
               }}
               className="sr-only"
             />

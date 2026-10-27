@@ -40,7 +40,11 @@
       "perPerson": "About {price} per person",
       "buyNow": "Buy now",
       "details": "See details",
-      "from": "From {price}"
+      "from": "From {price}",
+      "quickView": "Quick view",
+      "fullDetails": "See full details",
+      "chooseSize": "Choose a size",
+      "clearSize": "Clear"
     },
     "promo": {
       "dalaEyebrow": "For the whole family",
@@ -53,7 +57,9 @@
       "menuAction": "See the program menu",
       "moreTitle": "More to try",
       "moreIntro": "The favourites from other categories."
-    }
+    },
+    "show": "Show",
+    "compact": "Show as compact grid"
   },
   "productPage": {
     "gallery": "Photos",

@@ -52,6 +52,12 @@ describe('shop filters in the URL', () => {
     ).toEqual(DEFAULT_FILTERS);
   });
 
+  it('keeps the compact layout in the URL', () => {
+    const compact = { ...DEFAULT_FILTERS, view: 'compact' as const };
+    expect(hrefWith('/shop', compact)).toBe('/shop?view=compact');
+    expect(parseFilters(new URLSearchParams('view=compact')).view).toBe('compact');
+  });
+
   it('reads the first of repeated parameters from Next searchParams', () => {
     expect(parseFilters({ persons: ['8', '2'] }).persons).toBe(8);
   });
@@ -60,6 +66,7 @@ describe('shop filters in the URL', () => {
     const onPage3 = { ...DEFAULT_FILTERS, page: 3 };
     expect(withChange(onPage3, { persons: 6 }).page).toBe(1);
     expect(withChange(onPage3, { view: 'list' }).page).toBe(3);
+    expect(withChange(onPage3, { view: 'compact' }).page).toBe(3);
     expect(withChange(onPage3, { page: 4 }).page).toBe(4);
   });
 

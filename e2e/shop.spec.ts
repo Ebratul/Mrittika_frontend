@@ -66,6 +66,32 @@ test.describe('shop', () => {
     await expect(page.getByText('৪টি খাবার')).toBeVisible();
   });
 
+  test('layouts: the compact grid and the quick view', async ({ page, axe }) => {
+    await page.goto('/bn/shop');
+    await page.getByRole('button', { name: 'ছোট গ্রিডে দেখুন' }).click();
+    await expect(page).toHaveURL(/\/bn\/shop\?view=compact$/);
+    await expect(page.getByRole('button', { name: 'ছোট গ্রিডে দেখুন' })).toHaveAttribute(
+      'aria-pressed',
+      'true',
+    );
+    await axe();
+
+    await page
+      .getByRole('group', { name: 'প্রতি পাতায়' })
+      .getByRole('button', { name: '২৪' })
+      .click();
+    await expect(page).toHaveURL(/\/bn\/shop\?size=24&view=compact$/);
+
+    const card = page.getByRole('article').first();
+    await card.hover();
+    await card.getByRole('button', { name: 'এক নজরে দেখুন' }).click();
+    const dialog = page.getByRole('dialog', { name: 'এক নজরে দেখুন' });
+    await expect(dialog).toBeVisible();
+    await axe();
+    await page.keyboard.press('Escape');
+    await expect(dialog).toBeHidden();
+  });
+
   test('program menu: live estimate, then a booking request returns a reference', async ({
     page,
     axe,
