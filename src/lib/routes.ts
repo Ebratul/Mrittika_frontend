@@ -13,8 +13,13 @@ export const Routes = {
   terms: '/terms',
   track: '/track',
   cart: '/cart',
+  checkout: '/checkout',
+  checkoutStep: (step: string) => `/checkout?step=${encodeURIComponent(step)}`,
   wishlist: '/wishlist',
   account: '/account',
   category: (slug: string) => `/category/${encodeURIComponent(slug)}`,
   product: (slug: string) => `/product/${encodeURIComponent(slug)}`,
+  order: (orderNo: string) => `/order/${encodeURIComponent(orderNo)}`,
+  trackOrder: (orderNo: string) => `/track?orderNo=${encodeURIComponent(orderNo)}`,
+  accountOrder: (orderNo: string) => `/account/orders/${encodeURIComponent(orderNo)}`,
 } as const;

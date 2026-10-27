@@ -1,6 +1,12 @@
 'use client';
 
-import { PhoneIcon, ShoppingBagIcon, TrashIcon, WhatsappLogoIcon } from '@phosphor-icons/react/ssr';
+import {
+  ArrowRightIcon,
+  PhoneIcon,
+  ShoppingBagIcon,
+  TrashIcon,
+  WhatsappLogoIcon,
+} from '@phosphor-icons/react/ssr';
 import { useLocale, useTranslations } from 'next-intl';
 
 import { buttonClasses } from '@/components/ui/button';
@@ -16,7 +22,7 @@ import { Routes } from '@/lib/routes';
 
 const MAX_PERSONS = 500;
 
-/** The cart until checkout arrives: the order goes out as a WhatsApp message or a call (phase 11 adds checkout). */
+/** The cart page: checkout, or the same order sent as a WhatsApp message or a call. */
 export function CartView({ phone, whatsapp }: { phone: string | null; whatsapp: string | null }) {
   const t = useTranslations('cartPage');
   const locale = useLocale() as Locale;
@@ -113,12 +119,17 @@ export function CartView({ phone, whatsapp }: { phone: string | null; whatsapp: 
           </span>
         </div>
         <p className="rounded-sm bg-tint px-3 py-2 text-sm text-ink-muted">{t('deliveryNote')}</p>
+        <Link href={Routes.checkout} className={buttonClasses('primary', 'lg')}>
+          {t('checkout')}
+          <ArrowRightIcon aria-hidden weight="bold" className="size-5" />
+        </Link>
+        {whatsapp || phone ? <p className="text-sm text-ink-muted">{t('orderOther')}</p> : null}
         {whatsapp ? (
           <a
             href={`${whatsappHref(whatsapp)}?text=${encodeURIComponent(message)}`}
             target="_blank"
             rel="noopener noreferrer"
-            className={buttonClasses('primary', 'lg')}
+            className={buttonClasses('secondary', 'lg')}
           >
             <WhatsappLogoIcon aria-hidden weight="duotone" className="size-5" />
             {t('orderWhatsapp')}
