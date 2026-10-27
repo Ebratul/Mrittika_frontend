@@ -22,7 +22,6 @@
     "title": "My account",
     "intro": "Sign in with a code sent to your mobile — no password needed.",
     "phone": "Mobile number",
-    "phoneHint": "For example 01712345678",
     "sendCode": "Send code",
     "codeSent": "We sent a 6-digit code to {phone}.",
     "code": "Code",

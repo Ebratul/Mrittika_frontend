@@ -113,7 +113,6 @@ function SignInForm() {
         <form onSubmit={onRequest} noValidate className="flex flex-col gap-4">
           <Input
             label={t('phone')}
-            hint={t('phoneHint')}
             error={error ?? undefined}
             type="tel"
             inputMode="tel"
