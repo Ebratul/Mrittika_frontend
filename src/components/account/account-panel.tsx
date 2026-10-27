@@ -171,7 +171,7 @@ function Profile({ name, phone }: { name: string | null; phone: string }) {
     queryFn: async ({ signal }) =>
       unwrap(
         await browserApi.GET('/api/v1/customers/me/orders', {
-          params: { query: { pageSize: 10 } },
+          params: { query: { pageSize: 12 } },
           signal,
         }),
       ),
