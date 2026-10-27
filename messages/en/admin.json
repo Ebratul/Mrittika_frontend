@@ -113,6 +113,11 @@
       "settings": "Settings"
     },
     "nav": {
+      "orders": "Orders",
+      "bookings": "Bookings",
+      "customers": "Customers",
+      "kitchen": "Kitchen queue",
+      "deliveries": "My deliveries",
       "dashboard": "Dashboard",
       "products": "Products",
       "categories": "Categories",

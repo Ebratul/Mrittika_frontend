@@ -7,6 +7,15 @@ Versions follow [Semantic Versioning](https://semver.org/); v1.0.0 is tagged at 
 
 ### Added
 
+- Phase 13: admin orders with status tabs and counts, filters (date, area, rider, payment, source, search), a list
+  and a kanban board that only allows the moves a role may make, and a new-order alert every 20 seconds with an
+  optional beep.
+- Phase 13: order detail with customer links, items, totals and due, status timeline and actions, delivery charge
+  (with the area's suggestion) and discount, rider assignment, payments with advance, TrxID and refunds, invoice and
+  kitchen-ticket PDFs and the audit trail; keyboard-first phone/WhatsApp order entry.
+- Phase 13: bookings list and month calendar with quote, confirm with advance, complete and cancel; rider view for
+  today's deliveries (call, map, collect cash, delivered); kitchen queue; customers with profile, notes, orders,
+  lifetime value, due and block/unblock.
 - Phase 15: production Docker image (standalone server, non-root, healthcheck) and a release workflow that pushes
   it to GHCR on `v*` tags.
 - Phase 15: web app manifest and app icons drawn from the clay-pot mark; bilingual root error boundary.
