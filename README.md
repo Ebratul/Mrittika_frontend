@@ -18,16 +18,25 @@ Next.js App Router, TypeScript strict, Tailwind CSS v4 with design tokens, shadc
 
 - Node.js 24 LTS (`nvm use` reads `.nvmrc`)
 - pnpm 12 (`corepack enable`; the version comes from `packageManager` in package.json)
-- The backend repo checked out next to this one as `../Mrittika_backend`, for `pnpm api:sync` (Phase 8)
+- The backend repo checked out next to this one as `../Mrittika_backend`, for `pnpm api:sync`
 
 ## Setup
 
-The application is scaffolded in Phase 8. Until then the repo holds docs, tooling and CI only:
-
 ```bash
-pnpm install        # also installs the git hooks
-pnpm format:check
+pnpm install          # also installs the git hooks
+cp .env.example .env.local
+pnpm dev              # http://localhost:3000/bn, with the API running on :4000
 ```
+
+| Command                            | What it does                                                                  |
+| ---------------------------------- | ----------------------------------------------------------------------------- |
+| `pnpm lint` / `typecheck` / `test` | ESLint, TypeScript, Vitest (unit and component tests with MSW)                |
+| `pnpm build` / `start`             | production build and server                                                   |
+| `pnpm e2e`                         | Playwright + axe on :3100, built against the fixture API (no backend needed)  |
+| `pnpm api:sync` / `api:check`      | copy the backend's `openapi.json` and regenerate the types / check they match |
+| `pnpm format` / `format:check`     | Prettier                                                                      |
+
+`/bn/styleguide` shows every token and component (not indexed).
 
 ## Documentation
 

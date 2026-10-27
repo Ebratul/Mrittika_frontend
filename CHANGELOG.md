@@ -7,6 +7,14 @@ Versions follow [Semantic Versioning](https://semver.org/); v1.0.0 is tagged at 
 
 ### Added
 
+- Phase 8: Next.js 16 App Router with next-intl (`/bn` default, `/en`), locale-aware fonts (Fraunces, Manrope,
+  Tiro Bangla, Anek Bangla) and design tokens with full colour ramps and contrast tests.
+- Phase 8: typed API layer from the backend's OpenAPI document (`pnpm api:sync`, checked in CI), server client with
+  cache tags, browser client with in-memory token and single-flight refresh, typed `ApiError`.
+- Phase 8: site shell (top bar, sticky header, search with suggestions, category drawer, navigation, footer,
+  floating call and WhatsApp, skip link, not-found and error pages) and UI primitives, shown on `/styleguide`.
+- Phase 8: ৳ and Bangla-digit formatting in paisa, Asia/Dhaka dates, image loader for self-hosted media (ADR 003).
+- Phase 8: Vitest with Testing Library and MSW, Playwright with axe against a fixture API; security headers.
 - Phase 1: business rules, ADRs 001–002 and the progress tracker in `docs/`.
 - Phase 1: Prettier, Husky, lint-staged and commitlint; CI, CodeQL and Dependabot workflows; PR and issue templates.
 - Phase 1: pnpm 12.15.0 with exact version pinning, Node 24.22.1 LTS.

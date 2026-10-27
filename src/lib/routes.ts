@@ -1,0 +1,20 @@
+/** Site paths without the locale prefix; the i18n Link adds it. */
+export const Routes = {
+  home: '/',
+  shop: '/shop',
+  dala: '/dala',
+  programMenu: '/program-menu',
+  setMenu: '/set-menu',
+  businessCard: '/business-card',
+  gallery: '/gallery',
+  reviews: '/reviews',
+  about: '/about',
+  policy: '/policy',
+  terms: '/terms',
+  track: '/track',
+  cart: '/cart',
+  wishlist: '/wishlist',
+  account: '/account',
+  category: (slug: string) => `/category/${encodeURIComponent(slug)}`,
+  product: (slug: string) => `/product/${encodeURIComponent(slug)}`,
+} as const;

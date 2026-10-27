@@ -7,6 +7,7 @@ old one; the old one stays with its status updated. Any new dependency is record
 | --------------------------------------- | ---------------------------------------------- | -------- |
 | [001](001-stack.md)                     | Stack and pinned versions for this repo        | Accepted |
 | [002](002-two-repo-openapi-contract.md) | Two repositories linked by an OpenAPI contract | Accepted |
+| [003](003-self-hosted-media-loader.md)  | next/image loader for self-hosted media        | Accepted |
 
 ## Template
 

@@ -1,2 +1,10 @@
 # pnpm 12 reads project settings from this file; there are no workspace packages.
 saveExact: true
+
+# Dependency install scripts are blocked unless listed here. Denied: @parcel/watcher and @swc/core (pulled in
+# by next-intl's message extractor) and unrs-resolver (eslint import resolver) ship prebuilt binaries as optional
+# packages; their scripts only build from source when none matches.
+allowBuilds:
+  '@parcel/watcher': false
+  '@swc/core': false
+  unrs-resolver: false

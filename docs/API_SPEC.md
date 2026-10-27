@@ -4,7 +4,7 @@ The API contract is owned by the backend repository: `docs/api/openapi.json` the
 `/api/docs` in development. This document describes how the frontend consumes it. Why the repositories are
 linked this way: [ADR 002](ADR/002-two-repo-openapi-contract.md).
 
-## Generating the client (Phase 8)
+## Generating the client
 
 ```bash
 pnpm api:sync   # reads OPENAPI_SCHEMA_PATH (default ../Mrittika_backend/docs/api/openapi.json)
@@ -46,7 +46,20 @@ pnpm api:sync   # reads OPENAPI_SCHEMA_PATH (default ../Mrittika_backend/docs/ap
 | `TOO_MANY_REQUESTS`                                        | Ask the user to wait before retrying                                                       |
 | `SERVICE_UNAVAILABLE`, `INTERNAL_ERROR`, `REQUEST_TIMEOUT` | Generic error with the request id and a retry action                                       |
 
+## Clients
+
+| Client                          | Where                        | Behaviour                                                                                                                                    |
+| ------------------------------- | ---------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------- |
+| `serverApi(tags)` (`server.ts`) | Server Components            | `fetch` with `next: { tags, revalidate: 60 }`; base is the origin of `API_URL`                                                               |
+| `browserApi` (`browser.ts`)     | Client Components, via Query | `credentials: 'include'`, `X-Requested-With: mcs`, bearer token from memory; a 401 `TOKEN_INVALID` triggers one shared refresh and one retry |
+| `unwrap()` (`errors.ts`)        | both                         | returns `data` or throws `ApiError` (`status`, `code`, `details`, `requestId`)                                                               |
+
+The refresh is `POST /api/v1/auth/refresh {subject: 'customer'}`; the browser sends the `mcs_crt` cookie itself.
+Concurrent requests that expire together share a single refresh. A failed refresh clears the token and returns the
+original 401 to the caller. TanStack Query does not retry 4xx errors and retries a network or 5xx failure once.
+
 ## Caching
 
-Public catalogue and content requests carry revalidation tags (Phase 9). Admin mutations revalidate the tags they
-affect, so the public site reflects changes without a redeploy.
+Server fetches carry the backend's cache tags (`categories`, `products`, `product:<slug>`, `menus`, `content`,
+`settings`, the same names as its `X-Cache-Tags` header). Revalidating a tag after `GET /cache/versions` reports a
+new version refreshes exactly the pages that used it; the revalidation hook arrives with the pages in Phase 9.

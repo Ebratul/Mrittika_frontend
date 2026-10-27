@@ -1,0 +1,83 @@
+@import 'tailwindcss';
+@import './tokens.css';
+
+/* Bangla needs taller lines: conjuncts and vowel signs clip at the English spacing. */
+html {
+  --font-display-stack: var(--font-fraunces), Georgia, serif;
+  --font-body-stack: var(--font-manrope), system-ui, sans-serif;
+  line-height: 1.55;
+}
+html:lang(bn) {
+  --font-display-stack: var(--font-tiro-bangla), var(--font-fraunces), serif;
+  --font-body-stack: var(--font-anek-bangla), var(--font-manrope), system-ui, sans-serif;
+  line-height: 1.7;
+}
+
+body {
+  background-color: var(--page);
+  color: var(--ink);
+  font-family: var(--font-body-stack);
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+
+h1,
+h2,
+h3 {
+  font-family: var(--font-display-stack);
+  letter-spacing: -0.01em;
+  line-height: 1.2;
+}
+html:lang(bn) :is(h1, h2, h3) {
+  letter-spacing: 0;
+  line-height: 1.4;
+}
+
+:focus-visible {
+  outline: 3px solid var(--focus);
+  outline-offset: 2px;
+}
+
+.tabular {
+  font-variant-numeric: tabular-nums;
+}
+
+/* A top edge scalloped like the rim of a clay handi, drawn in the element's text colour. */
+.scallop-edge {
+  height: 10px;
+  background: radial-gradient(circle at 10px 10px, currentColor 9.5px, transparent 10px) 0 0 / 20px
+    10px repeat-x;
+}
+
+/*
+ * Paper grain (DESIGN_SYSTEM.md, rule 3). The noise is one small tile rendered once, not a live filter, and
+ * overlay blending keeps it visible on light and dark backgrounds alike. The element must be positioned.
+ */
+.paper-grain {
+  isolation: isolate;
+}
+.paper-grain::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.8' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  mix-blend-mode: overlay;
+  opacity: 0.18;
+}
+
+/* An open modal dialog keeps the page behind it still. */
+html:has(dialog[open]) {
+  overflow: hidden;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}

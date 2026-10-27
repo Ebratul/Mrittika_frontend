@@ -1,0 +1,146 @@
+/*
+ * Mrittika design tokens (docs/DESIGN_SYSTEM.md). The brand values are the 600/700/900/500/50 anchors below;
+ * the ramps around them are built for this site. Components use the semantic tokens at the bottom; a hex value
+ * in a component is a review finding.
+ */
+@theme {
+  --color-clay-50: #fbf1ea;
+  --color-clay-100: #f6dfd0;
+  --color-clay-200: #edbfa3;
+  --color-clay-300: #e09a74;
+  --color-clay-400: #cf764c;
+  --color-clay-500: #be6136;
+  --color-clay-600: #a9502a;
+  --color-clay-700: #8c4123;
+  --color-clay-800: #70351f;
+  --color-clay-900: #5a2c1b;
+  --color-clay-950: #31160c;
+
+  --color-earth-50: #f6f2ee;
+  --color-earth-100: #e9e0d8;
+  --color-earth-200: #d4c3b5;
+  --color-earth-300: #b89f8c;
+  --color-earth-400: #9a7d67;
+  --color-earth-500: #7d624f;
+  --color-earth-600: #644e40;
+  --color-earth-700: #4e3d33;
+  --color-earth-800: #3d3029;
+  --color-earth-900: #2e211a;
+  --color-earth-950: #1c140f;
+
+  --color-turmeric-50: #fdf7e8;
+  --color-turmeric-100: #faebc4;
+  --color-turmeric-200: #f4d68b;
+  --color-turmeric-300: #edc05a;
+  --color-turmeric-400: #e4aa3b;
+  --color-turmeric-500: #d99a2b;
+  --color-turmeric-600: #ba7d1f;
+  --color-turmeric-700: #94601b;
+  --color-turmeric-800: #784d1c;
+  --color-turmeric-900: #63401a;
+  --color-turmeric-950: #39210b;
+
+  --color-leaf-50: #f0f6ef;
+  --color-leaf-100: #dceada;
+  --color-leaf-200: #bad5b6;
+  --color-leaf-300: #8fb989;
+  --color-leaf-400: #649a5e;
+  --color-leaf-500: #4a7e45;
+  --color-leaf-600: #3d6a39;
+  --color-leaf-700: #355e34;
+  --color-leaf-800: #2b4b2a;
+  --color-leaf-900: #243e24;
+  --color-leaf-950: #112111;
+
+  --color-rice-50: #fbf7f0;
+  --color-rice-100: #f5eee2;
+  --color-rice-200: #ede2cf;
+  --color-rice-300: #e1d1b5;
+  --color-rice-400: #cfb994;
+  --color-rice-500: #bb9f72;
+  --color-rice-600: #9e8258;
+  --color-rice-700: #7f6847;
+  --color-rice-800: #66543b;
+  --color-rice-900: #544632;
+  --color-rice-950: #2e261a;
+
+  --color-stone-50: #f6f4f2;
+  --color-stone-100: #eae6e2;
+  --color-stone-200: #d7d0ca;
+  --color-stone-300: #bdb3ab;
+  --color-stone-400: #a1968d;
+  --color-stone-500: #8a7f76;
+  --color-stone-600: #6e655d;
+  --color-stone-700: #5a524c;
+  --color-stone-800: #47413c;
+  --color-stone-900: #3a3531;
+  --color-stone-950: #201d1a;
+
+  --color-red-50: #fdf0ee;
+  --color-red-600: #b2321f;
+  --color-red-700: #942818;
+
+  /* Semantic colours, the only ones components use (via bg-surface, text-ink, …). */
+  --color-page: var(--page);
+  --color-surface: var(--surface);
+  --color-tint: var(--tint);
+  --color-ink: var(--ink);
+  --color-ink-muted: var(--ink-muted);
+  --color-line: var(--line);
+  --color-line-strong: var(--line-strong);
+  --color-primary: var(--primary);
+  --color-primary-hover: var(--primary-hover);
+  --color-on-primary: var(--on-primary);
+  --color-accent: var(--accent);
+  --color-on-accent: var(--on-accent);
+  --color-success: var(--success);
+  --color-danger: var(--danger);
+  --color-focus: var(--focus);
+
+  --font-display: var(--font-display-stack);
+  --font-body: var(--font-body-stack);
+
+  --radius-sm: 6px;
+  --radius-md: 12px;
+
+  --shadow-overlay: 0 18px 48px -18px rgb(46 33 26 / 0.35);
+
+  --ease-calm: cubic-bezier(0.22, 0.61, 0.36, 1);
+}
+
+:root {
+  --page: var(--color-rice-50);
+  --surface: #fffcf7;
+  --tint: var(--color-clay-50);
+  --ink: var(--color-earth-900);
+  --ink-muted: var(--color-stone-700);
+  --line: var(--color-stone-200);
+  --line-strong: var(--color-stone-500);
+  --primary: var(--color-clay-600);
+  --primary-hover: var(--color-clay-700);
+  --on-primary: #ffffff;
+  --accent: var(--color-turmeric-500);
+  --on-accent: var(--color-earth-900);
+  --success: var(--color-leaf-700);
+  --danger: var(--color-red-600);
+  --focus: var(--color-clay-700);
+}
+
+/* Prepared for a dark theme; nothing switches to it yet. */
+[data-theme='dark'] {
+  --page: var(--color-earth-950);
+  --surface: var(--color-earth-900);
+  --tint: var(--color-earth-800);
+  --ink: var(--color-rice-50);
+  --ink-muted: var(--color-stone-300);
+  --line: var(--color-earth-700);
+  --line-strong: var(--color-earth-500);
+  --primary: var(--color-clay-400);
+  --primary-hover: var(--color-clay-300);
+  --on-primary: var(--color-earth-950);
+  --accent: var(--color-turmeric-400);
+  --on-accent: var(--color-earth-950);
+  --success: var(--color-leaf-300);
+  --danger: #f08a7a;
+  --focus: var(--color-clay-300);
+}
