@@ -5,7 +5,8 @@ import { spawn } from 'node:child_process';
  * order matters because the build prerenders pages with data from the API.
  */
 const port = process.env.E2E_PORT ?? '3100';
-const apiOrigin = 'http://localhost:4010';
+// Overridable so two worktrees can run their suites side by side; mock-api.ts reads the same variable.
+const apiOrigin = `http://localhost:${process.env.MOCK_API_PORT ?? '4010'}`;
 const env = {
   ...process.env,
   NEXT_PUBLIC_API_URL: `${apiOrigin}/api/v1`,

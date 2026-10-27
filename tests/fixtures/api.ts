@@ -84,7 +84,3 @@ export const products: Product[] = [
   product('chicken-roast', 'চিকেন রোস্ট', 'Chicken Roast', 1),
   product('chicken-tikka', 'চিকেন টিক্কা', 'Chicken Tikka', 2),
 ];
-
-export function productPage(data: Product[]): ProductPage {
-  return { data, meta: { page: 1, pageSize: 9, total: data.length, totalPages: 1 } };
-}

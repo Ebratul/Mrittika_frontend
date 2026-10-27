@@ -1,1 +1,56 @@
-{}
+{
+  "cartPage": {
+    "title": "Your cart",
+    "intro": "Check the quantities before you send the order.",
+    "emptyTitle": "Your cart is empty",
+    "emptyBody": "Pick a dish or a dala and add it to the cart.",
+    "browse": "Go to the shop",
+    "persons": "For {count, number} persons",
+    "each": "{price} each",
+    "perPerson": "{price} per person",
+    "remove": "Remove",
+    "clear": "Empty the cart",
+    "summary": "Summary",
+    "subtotal": "Subtotal",
+    "deliveryNote": "The delivery charge is added when we confirm the order.",
+    "orderWhatsapp": "Send the order on WhatsApp",
+    "orderCall": "Order by phone",
+    "whatsappIntro": "Hello, I would like to order:",
+    "whatsappTotal": "Subtotal: {total} (before delivery)"
+  },
+  "account": {
+    "title": "My account",
+    "intro": "Sign in with a code sent to your mobile — no password needed.",
+    "phone": "Mobile number",
+    "phoneHint": "For example 01712345678",
+    "sendCode": "Send code",
+    "codeSent": "We sent a 6-digit code to {phone}.",
+    "code": "Code",
+    "verify": "Sign in",
+    "changePhone": "Change number",
+    "greeting": "Welcome, {name}",
+    "greetingNoName": "Welcome",
+    "signOut": "Sign out",
+    "orders": "My orders",
+    "noOrders": "No orders yet.",
+    "items": "{count, plural, one {# item} other {# items}}",
+    "deliveryPending": "Delivery charge pending",
+    "wishlist": "Saved items",
+    "cart": "Cart",
+    "status": {
+      "PENDING_CONFIRMATION": "Awaiting confirmation",
+      "CONFIRMED": "Confirmed",
+      "PREPARING": "Being cooked",
+      "OUT_FOR_DELIVERY": "On the way",
+      "DELIVERED": "Delivered",
+      "CANCELLED": "Cancelled"
+    },
+    "errors": {
+      "phone": "Enter a valid Bangladeshi mobile number",
+      "code": "Enter the 6-digit code",
+      "wrongCode": "That code did not match or has expired. Try again.",
+      "tooMany": "Too many tries. Please wait a little and try again.",
+      "generic": "Something went wrong. Please try again."
+    }
+  }
+}

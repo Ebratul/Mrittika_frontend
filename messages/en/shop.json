@@ -1,1 +1,155 @@
-{}
+{
+  "shop": {
+    "title": "Shop",
+    "intro": "Home cooking, made when you order and delivered to your door. Pick a category or narrow things down with the filters.",
+    "metaDescription": "Everything Mrittika cooks: dalas, chicken, beef, mutton, fish, biryani, bhorta and desserts. Home delivery in Chattogram.",
+    "searchTitle": "Results for “{q}”",
+    "categoryDescription": "{name} from Mrittika, delivered at home in Chattogram.",
+    "dalaIntro": "Choose how many people you're feeding: dalas for 2 to 10, each size with its own price.",
+    "home": "Home",
+    "categoryStrip": "Categories",
+    "allCategories": "Everything",
+    "results": "{count, plural, =0 {No dishes} one {# dish} other {# dishes}}",
+    "sort": "Sort",
+    "sortOptions": {
+      "default": "Our pick",
+      "price_asc": "Price: low to high",
+      "price_desc": "Price: high to low",
+      "newest": "Newest first",
+      "popular": "Most ordered first"
+    },
+    "pageSize": "Per page",
+    "view": "Layout",
+    "grid": "Show as grid",
+    "list": "Show as list",
+    "filters": "Filters",
+    "persons": "Dala for how many",
+    "inStock": "Available now only",
+    "hot": "Popular only",
+    "price": "Price (৳)",
+    "priceMin": "Min",
+    "priceMax": "Max",
+    "apply": "Apply price",
+    "clear": "Clear all filters",
+    "emptyTitle": "Nothing matches these filters",
+    "emptyBody": "Try loosening the filters, or browse everything.",
+    "emptyAction": "See everything",
+    "card": {
+      "preorder": "Cooked to order",
+      "priceTba": "Call us for the price",
+      "perPerson": "About {price} per person",
+      "buyNow": "Buy now",
+      "details": "See details",
+      "from": "From {price}"
+    }
+  },
+  "productPage": {
+    "gallery": "Photos",
+    "thumbnail": "Show photo {index, number}",
+    "perPerson": "About {price} per person",
+    "priceTba": "Call us for the price",
+    "quantity": "How many",
+    "note": "Anything for the kitchen?",
+    "noteHint": "For example: a little less spicy, please",
+    "leadTime": "Order at least {hours, number} hours ahead",
+    "contentsDala": "What's in this dala",
+    "contents": "What's included",
+    "description": "About this dish",
+    "related": "Goes well with",
+    "metaDescription": "{name} from Mrittika Catering, home delivery in Chattogram."
+  },
+  "programMenu": {
+    "title": "Program menu",
+    "intro": "Weddings, aqiqah, gaye holud, milad or an office event: the whole spread at a per-head price. Nothing is paid online; send a request and we'll call you with the final price.",
+    "metaDescription": "Program menus for weddings, aqiqah, milad and office events: Basic, Standard and Premium. Mrittika Catering, Chattogram.",
+    "empty": "Program menus are coming soon. Give us a call in the meantime.",
+    "tiers": {
+      "BASIC": "Basic",
+      "STANDARD": "Standard",
+      "PREMIUM": "Premium"
+    },
+    "perHead": "{price} per head",
+    "minGuests": "At least {count, number} guests",
+    "guests": "Number of guests",
+    "guestsTooFew": "This menu needs at least {count, number} guests",
+    "estimateTitle": "Estimated cost",
+    "estimateLine": "{guests, number} guests × {perHead}",
+    "estimateEmpty": "Pick a menu and a guest count to see the cost.",
+    "estimateNote": "This is an estimate. We'll confirm the final price by phone; nothing is paid now."
+  },
+  "booking": {
+    "title": "Send a booking request",
+    "intro": "Tell us about the event and we'll call to sort out the rest.",
+    "tier": "Which menu",
+    "eventDate": "Event date and time",
+    "eventDateHint": "We need at least {hours, number} hours' notice",
+    "eventType": "Type of event",
+    "eventTypePlaceholder": "Choose one",
+    "eventTypes": {
+      "WEDDING": "Wedding",
+      "AKIKA": "Aqiqah",
+      "GAYE_HOLUD": "Gaye holud",
+      "MILAD": "Milad",
+      "CORPORATE": "Office event",
+      "FAMILY": "Family gathering",
+      "OTHER": "Something else"
+    },
+    "venue": "Venue",
+    "venueHint": "For example: community centre, GEC Circle",
+    "name": "Your name",
+    "phone": "Mobile number",
+    "phoneHint": "We'll call you on this number",
+    "notes": "Anything else we should know?",
+    "submit": "Send request",
+    "submitting": "Sending…",
+    "errors": {
+      "required": "Please fill this in",
+      "phone": "Enter a valid mobile number: 11 digits starting with 01",
+      "leadTime": "That's too soon. Choose {date} or later.",
+      "invalid": "Something's not right here",
+      "fieldsInvalid": "Fix the highlighted fields and send again.",
+      "tooMany": "Too many attempts. Please wait a little and try again.",
+      "generic": "We couldn't send the request. Try again, or give us a call.",
+      "menuChanged": "This menu is no longer offered. Reload the page and choose another one."
+    },
+    "reference": "Reference: {id}",
+    "doneTitle": "Request received!",
+    "doneBody": "We'll call you soon with a price. Keep this reference number:",
+    "estimate": "Estimated cost: {total}",
+    "whatsapp": "Chat on WhatsApp",
+    "whatsappText": "Hello, my booking reference is {ref}.",
+    "another": "Send another request"
+  },
+  "setMenu": {
+    "title": "Set menu",
+    "intro": "Fixed sets of dishes at a per-person price, for office lunches, small events or family dinners.",
+    "metaDescription": "Mrittika's set menus: fixed dishes at a per-person price. Home delivery in Chattogram.",
+    "empty": "Set menus are coming soon.",
+    "perPerson": "{price} per person",
+    "minQty": "At least {count, number} people",
+    "items": "What's included",
+    "persons": "For how many people",
+    "totalLabel": "Total",
+    "add": "Add to cart",
+    "cartName": "{name}, for {count, number}",
+    "view": "See details"
+  },
+  "search": {
+    "title": "Search",
+    "prompt": "What are you hungry for? Type in the box above, in Bangla or English.",
+    "resultsFor": "Results for “{q}”"
+  },
+  "cart": {
+    "added": "{name} is in your cart"
+  },
+  "wishlist": {
+    "save": "Save for later",
+    "saved": "Remove from saved items",
+    "title": "Saved items",
+    "intro": "Dishes you want to order later stay here, on this phone or computer.",
+    "emptyTitle": "Nothing saved yet",
+    "emptyBody": "Tap the heart on a dish's photo and it lands here.",
+    "browse": "Go to the shop",
+    "remove": "Remove"
+  }
+}

@@ -24,7 +24,14 @@ createServer((incoming, outgoing) => {
       outgoing.writeHead(204, cors).end();
       return;
     }
-    const request = new Request(new URL(incoming.url ?? '/', origin), { method: incoming.method });
+    const chunks: Buffer[] = [];
+    for await (const chunk of incoming) chunks.push(chunk as Buffer);
+    const body = chunks.length > 0 ? Buffer.concat(chunks) : undefined;
+    const request = new Request(new URL(incoming.url ?? '/', origin), {
+      method: incoming.method,
+      headers: { 'Content-Type': incoming.headers['content-type'] ?? 'application/json' },
+      body,
+    });
     const response = await getResponse(handlers, request);
     if (!response) {
       outgoing.writeHead(404, { ...cors, 'Content-Type': 'application/json' });

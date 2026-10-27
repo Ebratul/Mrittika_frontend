@@ -7,6 +7,14 @@ Versions follow [Semantic Versioning](https://semver.org/); v1.0.0 is tagged at 
 
 ### Added
 
+- Phase 10: `/shop`, `/category/[slug]` and `/search` with a category strip, filters (party size, in stock, popular,
+  price), sort, page size, grid/list view, all kept in the URL; skeletons, empty state and pagination.
+- Phase 10: product cards and `/product/[slug]` with the dala size picker (২–১০ জনের, approximate per-person price),
+  quantity, kitchen note, sticky mobile bar, related items and Product JSON-LD with one offer per size.
+- Phase 10: `/program-menu` with tiers as printed menus, a live estimate and the booking request form (BD phone
+  normalisation, lead time from site settings, reference and WhatsApp follow-up); `/set-menu` and `/set-menu/[slug]`.
+- Phase 10: persisted, versioned cart store in integer paisa and a local wishlist, with header badges, the cart total
+  and an add-to-cart toast; `/dala` and the menu categories redirect to their own pages.
 - Phase 8: Next.js 16 App Router with next-intl (`/bn` default, `/en`), locale-aware fonts (Fraunces, Manrope,
   Tiro Bangla, Anek Bangla) and design tokens with full colour ramps and contrast tests.
 - Phase 8: typed API layer from the backend's OpenAPI document (`pnpm api:sync`, checked in CI), server client with

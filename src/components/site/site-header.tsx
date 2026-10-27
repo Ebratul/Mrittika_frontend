@@ -1,6 +1,7 @@
-import { HeartIcon, ShoppingBagIcon, UserCircleIcon } from '@phosphor-icons/react/ssr';
+import { UserCircleIcon } from '@phosphor-icons/react/ssr';
 import { useTranslations } from 'next-intl';
 
+import { CartLink, WishlistLink } from '@/components/cart/cart-link';
 import { Link } from '@/i18n/navigation';
 import type { Category } from '@/lib/api/public';
 import { Routes } from '@/lib/routes';
@@ -45,12 +46,8 @@ export function SiteHeader({ categories }: { categories: readonly Category[] }) 
           >
             <UserCircleIcon aria-hidden weight="duotone" className="size-6" />
           </Link>
-          <Link href={Routes.wishlist} aria-label={t('wishlist', { count: 0 })} className={action}>
-            <HeartIcon aria-hidden weight="duotone" className="size-6" />
-          </Link>
-          <Link href={Routes.cart} aria-label={t('cart', { count: 0 })} className={cartAction}>
-            <ShoppingBagIcon aria-hidden weight="duotone" className="size-6" />
-          </Link>
+          <WishlistLink className={action} />
+          <CartLink className={cartAction} />
         </div>
       </div>
       <div className="mx-auto mt-3 max-w-7xl px-4 group-data-compact:mt-1 sm:px-6">
