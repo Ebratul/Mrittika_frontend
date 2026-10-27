@@ -33,7 +33,6 @@ export async function generateMetadata({ params }: Pick<LayoutProps, 'params'>):
     metadataBase: new URL(process.env.NEXT_PUBLIC_SITE_URL ?? 'http://localhost:3000'),
     title: { default: t('title'), template: `%s · ${t('title')}` },
     description: t('description'),
-    alternates: { languages: { bn: '/bn', en: '/en' } },
   };
 }
 

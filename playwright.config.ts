@@ -7,6 +7,7 @@ const baseURL = `http://localhost:${String(port)}`;
 
 export default defineConfig({
   testDir: 'e2e',
+  testIgnore: ['real/**'],
   fullyParallel: true,
   // Each worker drives a full browser against one next start; more than two starve it on small machines.
   workers: 2,

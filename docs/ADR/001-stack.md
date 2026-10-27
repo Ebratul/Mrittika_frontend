@@ -39,6 +39,7 @@ Phase 1 and Phase 8 are installed; later ones are re-checked by the phase that i
 | Server boundary    | server-only                                                              | 0.0.1                                       | Phase 8      |
 | API types / client | openapi-typescript / openapi-fetch                                       | 7.13.0 / 0.17.0                             | Phase 8      |
 | Forms              | react-hook-form / zod                                                    | 7.91.0 / 4.6.7                              | Phase 8      |
+| QR code            | uqr                                                                      | 0.1.3                                       | Phase 9      |
 | State              | zustand                                                                  | 5.0.16                                      | Phase 10     |
 | Tables / charts    | @tanstack/react-table / recharts                                         | 9.3.1 / 3.10.1                              | Phase 12     |
 | Unit tests         | vitest / @vitejs/plugin-react / jsdom / @testing-library/react           | 5.0.5 / 6.1.2 / 30.1.3 / 16.3.3             | Phase 8      |
@@ -61,6 +62,9 @@ Phase 1 and Phase 8 are installed; later ones are re-checked by the phase that i
 - **next-intl `requestLocale` / `setRequestLocale`** are marked deprecated in favour of `next/root-params`, which
   Next 16.4 still keeps behind `experimental.rootParams`. They are used in two places (`src/i18n/request.ts`,
   `src/i18n/static-locale.ts`) and move when root params are stable.
+- **`uqr` for the business card's QR code.** It only encodes: the page draws the returned module grid as an SVG
+  path on the server, so no QR script reaches the browser. No dependencies, typed, MIT; `qrcode` would bring
+  `pngjs` and `yargs` for features the site does not use.
 - **Node 24, not 26.** 26 is the Current line and not LTS yet.
 - **`motion`, not `framer-motion`.** The plan says framer-motion; both names publish 14.6.0 and `motion` is the
   current package name. Import from `motion/react`.

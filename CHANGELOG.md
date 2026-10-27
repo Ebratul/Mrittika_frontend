@@ -15,6 +15,14 @@ Versions follow [Semantic Versioning](https://semver.org/); v1.0.0 is tagged at 
   normalisation, lead time from site settings, reference and WhatsApp follow-up); `/set-menu` and `/set-menu/[slug]`.
 - Phase 10: persisted, versioned cart store in integer paisa and a local wishlist, with header badges, the cart total
   and an add-to-cart toast; `/dala` and the menu categories redirect to their own pages.
+- Phase 9: public pages from the API with cache tags: home (hero from slides, dala head-count chips, category
+  carousel, featured and HOT dishes, program menu as a printed menu card, set menus, why us, stats, reviews,
+  delivery-charge note, call to action), business card (server-drawn QR code, vCard built in the browser), about,
+  gallery and albums (masonry, keyboard lightbox), reviews (rating summary, pages, moderated submit form with a
+  honeypot), policy, terms and contact.
+- Phase 9: per-page metadata with canonical and hreflang pointing at the page itself, Open Graph image,
+  FoodEstablishment, AggregateRating and BreadcrumbList structured data, sitemap and robots for both languages.
+- Phase 9: `uqr` for the QR code (ADR 001); content handlers for the fixture API.
 - Phase 8: Next.js 16 App Router with next-intl (`/bn` default, `/en`), locale-aware fonts (Fraunces, Manrope,
   Tiro Bangla, Anek Bangla) and design tokens with full colour ramps and contrast tests.
 - Phase 8: typed API layer from the backend's OpenAPI document (`pnpm api:sync`, checked in CI), server client with
@@ -26,6 +34,10 @@ Versions follow [Semantic Versioning](https://semver.org/); v1.0.0 is tagged at 
 - Phase 1: business rules, ADRs 001–002 and the progress tracker in `docs/`.
 - Phase 1: Prettier, Husky, lint-staged and commitlint; CI, CodeQL and Dependabot workflows; PR and issue templates.
 - Phase 1: pnpm 12.15.0 with exact version pinning, Node 24.22.1 LTS.
+
+### Fixed
+
+- Phase 9: every page announced the home page as its language alternate.
 
 ### Changed
 
