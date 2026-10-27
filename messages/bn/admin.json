@@ -125,7 +125,20 @@
       "siteSettings": "সাইট সেটিংস",
       "businessProfile": "ব্যবসার তথ্য",
       "deliveryZones": "ডেলিভারি এলাকা",
-      "riders": "রাইডার"
+      "riders": "রাইডার",
+      "cashBook": "ক্যাশ বই",
+      "dailyAccounts": "দৈনিক হিসাব",
+      "purchases": "কেনাকাটা",
+      "suppliers": "সাপ্লায়ার",
+      "expenses": "খরচ",
+      "recurringExpenses": "নিয়মিত খরচ",
+      "riderPayouts": "রাইডার পেমেন্ট",
+      "reports": "রিপোর্ট",
+      "stockStatement": "স্টক স্টেটমেন্ট",
+      "inventoryItems": "স্টক আইটেম",
+      "consumption": "কিচেনের ব্যবহার",
+      "staff": "স্টাফ ও রোল",
+      "audit": "অডিট লগ"
     },
     "roles": {
       "SUPER_ADMIN": "মালিক (সুপার অ্যাডমিন)",

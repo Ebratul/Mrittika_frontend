@@ -24,6 +24,19 @@ export const NAV_ITEM_IDS = [
   'businessProfile',
   'deliveryZones',
   'riders',
+  'cashBook',
+  'dailyAccounts',
+  'purchases',
+  'suppliers',
+  'expenses',
+  'recurringExpenses',
+  'riderPayouts',
+  'reports',
+  'stockStatement',
+  'inventoryItems',
+  'consumption',
+  'staff',
+  'audit',
 ] as const;
 export type NavItemId = (typeof NAV_ITEM_IDS)[number];
 
@@ -86,6 +99,44 @@ export const NAV_ITEMS: readonly NavItem[] = [
     permission: 'zones:write',
   },
   { id: 'riders', href: '/admin/settings/riders', group: 'settings', permission: 'riders:write' },
+  { id: 'cashBook', href: '/admin/cash-book', group: 'accounts', permission: 'reports:read' },
+  { id: 'dailyAccounts', href: '/admin/accounts', group: 'accounts', permission: 'reports:read' },
+  { id: 'purchases', href: '/admin/purchases', group: 'accounts', permission: 'purchases:write' },
+  { id: 'suppliers', href: '/admin/suppliers', group: 'accounts', permission: 'purchases:write' },
+  { id: 'expenses', href: '/admin/expenses', group: 'accounts', permission: 'expenses:write' },
+  {
+    id: 'recurringExpenses',
+    href: '/admin/expenses/recurring',
+    group: 'accounts',
+    permission: 'expenses:write',
+  },
+  {
+    id: 'riderPayouts',
+    href: '/admin/rider-payouts',
+    group: 'accounts',
+    permission: 'expenses:write',
+  },
+  { id: 'reports', href: '/admin/reports', group: 'accounts', permission: 'reports:read' },
+  {
+    id: 'stockStatement',
+    href: '/admin/inventory',
+    group: 'kitchen',
+    permission: 'inventory:read',
+  },
+  {
+    id: 'inventoryItems',
+    href: '/admin/inventory/items',
+    group: 'kitchen',
+    permission: 'inventory:read',
+  },
+  {
+    id: 'consumption',
+    href: '/admin/inventory/consumption',
+    group: 'kitchen',
+    permission: 'stock:consume',
+  },
+  { id: 'staff', href: '/admin/staff', group: 'settings', permission: 'staff:manage' },
+  { id: 'audit', href: '/admin/audit', group: 'settings', permission: 'audit:read' },
 ];
 
 export interface NavSection {

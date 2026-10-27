@@ -7,6 +7,13 @@ Versions follow [Semantic Versioning](https://semver.org/); v1.0.0 is tagged at 
 
 ### Added
 
+- Phase 14: daily cash book in the owner's column order with the money-out block, sticky totals, day tabs and
+  Excel/PDF downloads; daily accounts month grid with red/green days, a sale and net chart and Excel/PDF export.
+- Phase 14: purchases quick entry (lines, total and due as you type) and list; suppliers with payments and the
+  creditor ledger with a running balance; expenses, recurring expenses (post for a day, skip) and rider payouts.
+- Phase 14: stock items, the daily stock statement (opening, purchase, total, consumption, closing in quantity and
+  value) with low-stock alerts and adjustments, and today's kitchen consumption and waste entry.
+- Phase 14: profit and loss, sales, rider and zone reports with CSV export; staff and roles; audit log with filters.
 - Phase 15: production Docker image (standalone server, non-root, healthcheck) and a release workflow that pushes
   it to GHCR on `v*` tags.
 - Phase 15: web app manifest and app icons drawn from the clay-pot mark; bilingual root error boundary.
