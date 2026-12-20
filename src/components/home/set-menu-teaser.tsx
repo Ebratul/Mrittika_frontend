@@ -1,3 +1,4 @@
+import Image from 'next/image';
 import { useTranslations } from 'next-intl';
 
 import { buttonClasses } from '@/components/ui/button';
@@ -11,13 +12,26 @@ import { Routes } from '@/lib/routes';
 export function SetMenuTeaser({ menus }: { menus: readonly SetMenu[] }) {
   const t = useTranslations('home.setMenu');
   if (menus.length === 0) return null;
+  const pictured = menus.find((menu) => menu.imageUrl);
   return (
     <section
       aria-labelledby="set-menu-title"
       className="mx-auto max-w-7xl px-4 pb-14 sm:px-6 lg:pb-20"
     >
       <div className="grid gap-8 lg:grid-cols-[minmax(0,4fr)_minmax(0,7fr)] lg:items-center lg:gap-14">
-        <PlaceholderImage className="hidden aspect-[4/5] lg:flex" />
+        {pictured?.imageUrl ? (
+          <div className="relative hidden aspect-[4/5] overflow-hidden rounded-md lg:block">
+            <Image
+              src={pictured.imageUrl}
+              alt={pictured.name}
+              fill
+              sizes="(min-width: 1024px) 36vw, 1px"
+              className="object-cover"
+            />
+          </div>
+        ) : (
+          <PlaceholderImage className="hidden aspect-[4/5] lg:flex" />
+        )}
         <div>
           <h2 id="set-menu-title" className="text-3xl font-semibold text-ink sm:text-4xl">
             {t('title')}
