@@ -21,7 +21,9 @@
     "orderOther": "You can also order on WhatsApp or by phone.",
     "drawer": {
       "viewCart": "View the cart"
-    }
+    },
+    "chooseSize": "How many people?",
+    "chooseSizeFirst": "Choose how many people for each dala before checkout."
   },
   "account": {
     "title": "My account",

@@ -51,24 +51,16 @@ describe('ProductCard quick view', () => {
   const [dala] = dalas;
   if (!dala) throw new Error('fixture has no dala');
 
-  it('sends a compact dala card to the quick view to pick the size, then adds that size', async () => {
+  it('adds a dala without a size, so the size is chosen in the cart', async () => {
     const user = userEvent.setup();
     renderWithProviders(<ProductCard product={dala} view="compact" />);
     const card = screen.getByRole('article');
     expect(within(card).queryByRole('radiogroup')).toBeNull();
-    expect(within(card).getByText('২ জনের')).toBeVisible();
 
-    await user.click(within(card).getByRole('button', { name: 'সাইজ বেছে নিন' }));
-    const dialog = screen.getByRole('dialog', { name: 'এক নজরে দেখুন' });
-    expect(within(dialog).getByRole('heading', { name: dala.name })).toBeVisible();
-    await user.click(within(dialog).getByText('৬', { exact: true }));
-    await user.click(within(dialog).getByRole('button', { name: 'ঝুড়িতে নিন' }));
-
+    await user.click(within(card).getByRole('button', { name: 'ঝুড়িতে নিন' }));
     expect(await screen.findByRole('status', { name: 'বার্তা' })).toHaveTextContent(
-      `${dala.name} (৬ জনের) ঝুড়িতে রাখা হয়েছে`,
+      `${dala.name} ঝুড়িতে রাখা হয়েছে`,
     );
-    // The card shows the size chosen in the dialog.
-    expect(within(card).getByText('৬ জনের')).toBeVisible();
   });
 
   it('opens from the photo corner on any card and closes again', async () => {
@@ -79,7 +71,7 @@ describe('ProductCard quick view', () => {
     expect(within(dialog).getByText('In stock')).toBeVisible();
     expect(within(dialog).getByRole('link', { name: 'See full details' })).toHaveAttribute(
       'href',
-      `/en/product/${dala.slug}?persons=2`,
+      `/en/product/${dala.slug}`,
     );
     await user.click(within(dialog).getByRole('button', { name: 'Close' }));
     expect(screen.queryByRole('dialog')).toBeNull();

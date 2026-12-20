@@ -100,7 +100,6 @@ export async function ShopPage({
                 <ProductGrid
                   products={page.data}
                   view={filters.view}
-                  persons={filters.persons}
                   trailing={
                     category && lastPage ? (
                       <CategoryPromo locale={locale} isDala={category.isDala} />

@@ -10,7 +10,6 @@ import type { ProductSummary } from '@/lib/api/catalog';
 
 import { CardActions } from './card-actions';
 import { CardPrice } from './card-price';
-import { CardSizePicker } from './card-size-picker';
 import { ProductImage } from './product-image';
 import { StockStatus } from './stock-status';
 import type { CardPurchase } from './use-card-purchase';
@@ -55,13 +54,6 @@ export function ProductQuickView({
             <h3 className="font-display text-2xl leading-snug font-semibold">{product.name}</h3>
           </div>
           <StockStatus status={product.stockStatus} />
-          {product.variants.length > 0 ? (
-            <CardSizePicker
-              variants={product.variants}
-              value={purchase.variant?.id ?? ''}
-              onChange={purchase.selectVariant}
-            />
-          ) : null}
           <div className="border-t border-dashed border-line-strong pt-4">
             <CardPrice product={product} purchase={purchase} />
           </div>

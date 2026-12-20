@@ -9,13 +9,21 @@ import {
 } from '@phosphor-icons/react/ssr';
 import { useLocale, useTranslations } from 'next-intl';
 
+import { CartSizePicker } from '@/components/cart/cart-size-picker';
 import { buttonClasses } from '@/components/ui/button';
 import { EmptyState } from '@/components/ui/empty-state';
 import { QuantityStepper } from '@/components/ui/quantity-stepper';
 import { Skeleton } from '@/components/ui/skeleton';
 import { Link } from '@/i18n/navigation';
 import type { Locale } from '@/i18n/routing';
-import { type CartLine, minQtyOf, selectSubtotalPaisa, useCart, useHydrated } from '@/lib/cart';
+import {
+  type CartLine,
+  minQtyOf,
+  selectHasUnsizedLine,
+  selectSubtotalPaisa,
+  useCart,
+  useHydrated,
+} from '@/lib/cart';
 import { telHref, whatsappHref } from '@/lib/contact';
 import { formatTaka } from '@/lib/format';
 import { Routes } from '@/lib/routes';
@@ -31,7 +39,9 @@ export function CartView({ phone, whatsapp }: { phone: string | null; whatsapp: 
   const setQty = useCart((state) => state.setQty);
   const removeLine = useCart((state) => state.removeLine);
   const clear = useCart((state) => state.clear);
+  const setVariant = useCart((state) => state.setVariant);
   const subtotal = useCart(selectSubtotalPaisa);
+  const hasUnsized = useCart(selectHasUnsizedLine);
 
   if (!hydrated) return <Skeleton className="h-40" />;
   if (lines.length === 0)
@@ -76,6 +86,15 @@ export function CartView({ phone, whatsapp }: { phone: string | null; whatsapp: 
                 >
                   {nameOf(line)}
                 </Link>
+                {line.kind === 'product' && line.variants && line.variants.length > 0 ? (
+                  <CartSizePicker
+                    variants={line.variants}
+                    value={line.variantId ?? ''}
+                    onChange={(variantId) => {
+                      setVariant(line.key, variantId);
+                    }}
+                  />
+                ) : null}
                 {detail ? <span className="text-sm text-ink-muted">{detail}</span> : null}
                 <span className="text-sm text-ink-muted tabular">
                   {t(line.kind === 'setMenu' ? 'perPerson' : 'each', {
@@ -119,10 +138,23 @@ export function CartView({ phone, whatsapp }: { phone: string | null; whatsapp: 
           </span>
         </div>
         <p className="rounded-sm bg-tint px-3 py-2 text-sm text-ink-muted">{t('deliveryNote')}</p>
-        <Link href={Routes.checkout} className={buttonClasses('primary', 'lg')}>
-          {t('checkout')}
-          <ArrowRightIcon aria-hidden weight="bold" className="size-5" />
-        </Link>
+        {hasUnsized ? (
+          <p className="text-sm font-medium text-clay-700">{t('chooseSizeFirst')}</p>
+        ) : null}
+        {hasUnsized ? (
+          <span
+            aria-disabled="true"
+            className={buttonClasses('primary', 'lg') + ' pointer-events-none opacity-50'}
+          >
+            {t('checkout')}
+            <ArrowRightIcon aria-hidden weight="bold" className="size-5" />
+          </span>
+        ) : (
+          <Link href={Routes.checkout} className={buttonClasses('primary', 'lg')}>
+            {t('checkout')}
+            <ArrowRightIcon aria-hidden weight="bold" className="size-5" />
+          </Link>
+        )}
         {whatsapp || phone ? <p className="text-sm text-ink-muted">{t('orderOther')}</p> : null}
         {whatsapp ? (
           <a

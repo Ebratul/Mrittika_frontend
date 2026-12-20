@@ -2,7 +2,6 @@
 
 import { ShoppingBagIcon } from '@phosphor-icons/react/ssr';
 import { useTranslations } from 'next-intl';
-import { useId } from 'react';
 
 import { Button, buttonClasses } from '@/components/ui/button';
 import { Link } from '@/i18n/navigation';
@@ -21,7 +20,6 @@ export function CardActions({
 }) {
   const t = useTranslations('shop');
   const p = useTranslations('product');
-  const hintId = useId();
   if (!purchase.available)
     return (
       <Link href={purchase.href} className={buttonClasses('secondary')}>
@@ -36,15 +34,8 @@ export function CardActions({
         layout === 'inline' && 'sm:grid-cols-[auto_auto] sm:justify-start',
       )}
     >
-      {purchase.needsSize ? (
-        <p id={hintId} className="text-sm font-medium text-clay-700 sm:col-span-full">
-          {t('card.chooseSize')}
-        </p>
-      ) : null}
       <Button
         className={cn(layout === 'inline' && 'sm:px-6')}
-        disabled={purchase.needsSize}
-        aria-describedby={purchase.needsSize ? hintId : undefined}
         onClick={() => {
           purchase.add(false);
         }}
@@ -55,8 +46,6 @@ export function CardActions({
       <Button
         variant="secondary"
         className={cn(layout === 'inline' && 'sm:px-6')}
-        disabled={purchase.needsSize}
-        aria-describedby={purchase.needsSize ? hintId : undefined}
         onClick={() => {
           purchase.add(true);
         }}

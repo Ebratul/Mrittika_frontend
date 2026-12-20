@@ -1,6 +1,32 @@
 import { beforeEach, describe, expect, it } from 'vitest';
 
-import { type CartLineInput, lineKey, selectCount, selectSubtotalPaisa, useCart } from '@/lib/cart';
+import {
+  type CartLineInput,
+  lineKey,
+  needsVariant,
+  selectCount,
+  selectHasUnsizedLine,
+  selectSubtotalPaisa,
+  useCart,
+} from '@/lib/cart';
+
+const sizesOfDala = [
+  { id: 'v-2', label: '২ জনের', persons: 2, pricePaisa: 100_000 },
+  { id: 'v-6', label: '৬ জনের', persons: 6, pricePaisa: 300_000 },
+];
+
+const unsizedDala: CartLineInput = {
+  kind: 'product',
+  productId: 'p-dala',
+  variantId: null,
+  variantLabel: null,
+  variants: sizesOfDala,
+  slug: 'khandani-dala',
+  nameBn: 'খান্দানি ডালা',
+  nameEn: 'Khandani Dala',
+  unitPricePaisa: 100_000,
+  qty: 1,
+};
 
 const sixPersonDala: CartLineInput = {
   kind: 'product',
@@ -113,7 +139,35 @@ describe('cart store', () => {
       version: number;
       state: { lines: unknown[] };
     };
-    expect(stored.version).toBe(2);
+    expect(stored.version).toBe(3);
     expect(stored.state.lines).toHaveLength(1);
+  });
+
+  it('flags a dala without a size until one is chosen in the cart', () => {
+    state().addLine(unsizedDala);
+    expect(selectHasUnsizedLine(state())).toBe(true);
+    expect(needsVariant(unsizedDala)).toBe(true);
+    const key = state().lines[0]?.key ?? '';
+    state().setVariant(key, 'v-6');
+    expect(selectHasUnsizedLine(state())).toBe(false);
+    expect(state().lines[0]).toMatchObject({
+      variantId: 'v-6',
+      variantLabel: '৬ জনের',
+      unitPricePaisa: 300_000,
+    });
+  });
+
+  it('moves a line to another size and merges it into a line already in that size', () => {
+    state().addLine(unsizedDala);
+    state().addLine({
+      ...unsizedDala,
+      variantId: 'v-6',
+      variantLabel: '৬ জনের',
+      unitPricePaisa: 300_000,
+    });
+    const unsizedKey = lineKey(unsizedDala);
+    state().setVariant(unsizedKey, 'v-6');
+    expect(state().lines).toHaveLength(1);
+    expect(state().lines[0]).toMatchObject({ variantId: 'v-6', qty: 2 });
   });
 });

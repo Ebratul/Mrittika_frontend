@@ -52,13 +52,11 @@ function trailingSpan(view: View, count: number): string | false {
 export function ProductGrid({
   products,
   view = 'grid',
-  persons = null,
   className,
   trailing,
 }: {
   products: readonly ProductSummary[];
   view?: View;
-  persons?: number | null;
   className?: string;
   /** A last tile that stretches over whatever the final row leaves empty, at every column count. */
   trailing?: ReactNode;
@@ -67,12 +65,10 @@ export function ProductGrid({
     <ul className={cn('grid', COLUMNS[view], className)}>
       {products.map((product, index) => (
         <li key={product.id} className="flex">
-          {/* Keyed by the size filter too, so a new filter opens each dala card on the new size. */}
           <ProductCard
-            key={`${product.id}-${String(persons)}`}
+            key={product.id}
             product={product}
             view={view}
-            initialPersons={persons}
             priority={index < EAGER_IMAGES[view]}
           />
         </li>

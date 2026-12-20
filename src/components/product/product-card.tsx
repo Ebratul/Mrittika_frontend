@@ -1,11 +1,10 @@
 'use client';
 
-import { FireIcon, MagnifyingGlassPlusIcon, ShoppingBagIcon } from '@phosphor-icons/react/ssr';
+import { FireIcon, MagnifyingGlassPlusIcon } from '@phosphor-icons/react/ssr';
 import { useTranslations } from 'next-intl';
 import { useState } from 'react';
 
 import { Badge } from '@/components/ui/badge';
-import { Button } from '@/components/ui/button';
 import { Link } from '@/i18n/navigation';
 import type { ProductSummary } from '@/lib/api/catalog';
 import { cn } from '@/lib/cn';
@@ -14,7 +13,6 @@ import type { View } from '@/lib/shop-filters';
 
 import { CardActions } from './card-actions';
 import { CardPrice } from './card-price';
-import { CardSizePicker } from './card-size-picker';
 import { ProductImage } from './product-image';
 import { ProductQuickView } from './product-quick-view';
 import { StockStatus } from './stock-status';
@@ -25,7 +23,6 @@ interface ProductCardProps {
   product: ProductSummary;
   view?: View;
   /** The party size the listing is filtered to; a dala card opens on that size. */
-  initialPersons?: number | null;
   /** The first cards of a listing are its largest paint; their photos load eagerly. */
   priority?: boolean;
 }
@@ -39,20 +36,13 @@ const IMAGE_SIZES: Record<View, string> = {
 const corner =
   'inline-flex size-11 items-center justify-center rounded-md bg-surface/90 text-ink shadow-sm ring-1 ring-line backdrop-blur-sm';
 
-export function ProductCard({
-  product,
-  view = 'grid',
-  initialPersons = null,
-  priority = false,
-}: ProductCardProps) {
+export function ProductCard({ product, view = 'grid', priority = false }: ProductCardProps) {
   const t = useTranslations('shop');
   const p = useTranslations('product');
-  const purchase = useCardPurchase(product, initialPersons);
+  const purchase = useCardPurchase(product);
   const [quickView, setQuickView] = useState(false);
   const list = view === 'list';
   const compact = view === 'compact';
-  // Six sizes don't fit a quarter-width card; there the size is picked in the quick view.
-  const pickSizeInDialog = compact && product.variants.length > 0;
 
   return (
     <article
@@ -156,14 +146,6 @@ export function ProductCard({
           <StockStatus status={product.stockStatus} className={cn(compact && 'text-xs')} />
         </div>
 
-        {product.variants.length > 0 && !pickSizeInDialog ? (
-          <CardSizePicker
-            variants={product.variants}
-            value={purchase.variant?.id ?? ''}
-            onChange={purchase.selectVariant}
-          />
-        ) : null}
-
         <div
           className={cn(
             'mt-auto border-t border-dashed border-line-strong',
@@ -173,19 +155,7 @@ export function ProductCard({
           <CardPrice product={product} purchase={purchase} size={compact ? 'sm' : 'md'} />
         </div>
 
-        {pickSizeInDialog && purchase.available ? (
-          <Button
-            aria-haspopup="dialog"
-            onClick={() => {
-              setQuickView(true);
-            }}
-          >
-            <ShoppingBagIcon aria-hidden weight="duotone" className="hidden size-4.5 sm:block" />
-            {t('card.chooseSize')}
-          </Button>
-        ) : (
-          <CardActions purchase={purchase} layout={compact ? 'stack' : list ? 'inline' : 'split'} />
-        )}
+        <CardActions purchase={purchase} layout={compact ? 'stack' : list ? 'inline' : 'split'} />
       </div>
 
       {quickView ? (

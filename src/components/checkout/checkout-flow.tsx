@@ -13,7 +13,13 @@ import { Link, useRouter } from '@/i18n/navigation';
 import type { Locale } from '@/i18n/routing';
 import { hasSignedInHint, useCustomer } from '@/lib/account/session';
 import { track } from '@/lib/analytics';
-import { type CartLine, selectSubtotalPaisa, useCart, useHydrated } from '@/lib/cart';
+import {
+  type CartLine,
+  selectHasUnsizedLine,
+  selectSubtotalPaisa,
+  useCart,
+  useHydrated,
+} from '@/lib/cart';
 import { rememberLastOrder } from '@/lib/checkout/order-lines';
 import { useCheckoutSettings } from '@/lib/checkout/queries';
 import {
@@ -58,6 +64,7 @@ export function CheckoutFlow() {
   const step: CheckoutStep = isCheckoutStep(requested) ? requested : 'contact';
   const hydrated = useHydrated();
   const lines = useCart((state) => state.lines);
+  const hasUnsized = useCart(selectHasUnsizedLine);
   const subtotal = useCart(selectSubtotalPaisa);
   const { settings } = useCheckoutSettings();
   const customer = useCustomer({ enabled: hydrated && hasSignedInHint() });
@@ -130,6 +137,19 @@ export function CheckoutFlow() {
   }
 
   if (!hydrated || placed) return <Skeleton className="h-96" />;
+  if (hasUnsized)
+    return (
+      <EmptyState
+        icon={<ShoppingBagIcon weight="duotone" className="size-7" />}
+        title={cartT('chooseSizeFirst')}
+        body={cartT('intro')}
+        action={
+          <Link href={Routes.cart} className={buttonClasses('primary')}>
+            {cartT('title')}
+          </Link>
+        }
+      />
+    );
   if (lines.length === 0)
     return (
       <EmptyState
