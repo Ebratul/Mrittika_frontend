@@ -12,6 +12,11 @@ export type NavGroupId = (typeof NAV_GROUPS)[number];
 
 export const NAV_ITEM_IDS = [
   'dashboard',
+  'orders',
+  'bookings',
+  'customers',
+  'kitchen',
+  'deliveries',
   'products',
   'categories',
   'programMenus',
@@ -39,6 +44,11 @@ export interface NavItem {
 /** Only pages that exist are listed; a group without items is not shown. */
 export const NAV_ITEMS: readonly NavItem[] = [
   { id: 'dashboard', href: '/admin', group: 'overview' },
+  { id: 'orders', href: '/admin/orders', group: 'sales', permission: 'orders:read' },
+  { id: 'bookings', href: '/admin/bookings', group: 'sales', permission: 'bookings:read' },
+  { id: 'customers', href: '/admin/customers', group: 'sales', permission: 'customers:read' },
+  { id: 'kitchen', href: '/admin/kitchen', group: 'kitchen', permission: 'orders:read:today' },
+  { id: 'deliveries', href: '/admin/rider', group: 'kitchen', permission: 'deliveries:own' },
   {
     id: 'products',
     href: '/admin/catalog/products',

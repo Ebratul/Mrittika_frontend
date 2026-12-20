@@ -113,6 +113,11 @@
       "settings": "সেটিংস"
     },
     "nav": {
+      "orders": "অর্ডার",
+      "bookings": "বুকিং",
+      "customers": "গ্রাহক",
+      "kitchen": "রান্নাঘরের তালিকা",
+      "deliveries": "আমার ডেলিভারি",
       "dashboard": "ড্যাশবোর্ড",
       "products": "খাবার ও ডালা",
       "categories": "ক্যাটাগরি",
