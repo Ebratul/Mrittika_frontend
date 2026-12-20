@@ -125,7 +125,7 @@ export function HeroShowcase({ slides }: { slides: readonly ShowcaseSlide[] }) {
                 height={slide.image.height}
                 alt={slide.title}
                 sizes="(min-width: 1024px) 45vw, 100vw"
-                priority={index === 0}
+                preload={index === 0}
                 className="aspect-[4/3] w-full object-cover lg:aspect-[5/6]"
               />
             ) : (

@@ -21,7 +21,7 @@ export function ProductImage({ image, name, sizes, priority, className }: Produc
         alt={image.alt ?? name}
         fill
         sizes={sizes}
-        priority={priority}
+        preload={priority}
         className="object-cover transition-transform duration-300 ease-calm group-hover:scale-[1.03]"
       />
     </div>

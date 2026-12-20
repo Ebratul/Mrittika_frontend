@@ -52,7 +52,7 @@ export default async function SetMenuPage({ params }: Props) {
               src={menu.imageUrl}
               alt={menu.name}
               fill
-              priority
+              preload
               sizes="(min-width: 1024px) 50vw, 100vw"
               className="object-cover"
             />
