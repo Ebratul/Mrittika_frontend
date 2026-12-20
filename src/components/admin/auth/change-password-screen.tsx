@@ -5,7 +5,7 @@ import { useTranslations } from 'next-intl';
 import { type SubmitEvent, useEffect, useState } from 'react';
 
 import { Button } from '@/components/ui/button';
-import { Input } from '@/components/ui/input';
+import { PasswordInput } from '@/components/ui/password-input';
 import { useRouter } from '@/i18n/navigation';
 import { errorKind, requestIdOf } from '@/lib/admin/api-errors';
 import { ADMIN_HOME, ADMIN_LOGIN } from '@/lib/admin/next-path';
@@ -76,25 +76,28 @@ export function ChangePasswordScreen() {
       intro={user?.mustChangePassword ? t('changeForcedIntro') : t('changeIntro')}
     >
       <form onSubmit={(event) => void onSubmit(event)} className="flex flex-col gap-4" noValidate>
-        <Input
+        <PasswordInput
           label={t('currentPassword')}
           name="currentPassword"
-          type="password"
+          showLabel={t('showPassword')}
+          hideLabel={t('hidePassword')}
           autoComplete="current-password"
           required
         />
-        <Input
+        <PasswordInput
           label={t('newPassword')}
           name="newPassword"
-          type="password"
+          showLabel={t('showPassword')}
+          hideLabel={t('hidePassword')}
           autoComplete="new-password"
           hint={t('passwordRule', { min: MIN_LENGTH })}
           required
         />
-        <Input
+        <PasswordInput
           label={t('confirmPassword')}
           name="confirmPassword"
-          type="password"
+          showLabel={t('showPassword')}
+          hideLabel={t('hidePassword')}
           autoComplete="new-password"
           required
         />

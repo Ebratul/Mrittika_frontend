@@ -6,6 +6,7 @@ import { type SubmitEvent, useState } from 'react';
 
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
+import { PasswordInput } from '@/components/ui/password-input';
 import { useRouter } from '@/i18n/navigation';
 import { errorKind, requestIdOf } from '@/lib/admin/api-errors';
 import { ADMIN_CHANGE_PASSWORD, safeAdminNext } from '@/lib/admin/next-path';
@@ -61,10 +62,11 @@ export function LoginScreen() {
     <AuthFrame title={t('loginTitle')} intro={t('loginIntro')}>
       <form onSubmit={(event) => void onSubmit(event)} className="flex flex-col gap-4" noValidate>
         <Input label={t('email')} name="email" type="email" autoComplete="username" required />
-        <Input
+        <PasswordInput
           label={t('password')}
           name="password"
-          type="password"
+          showLabel={t('showPassword')}
+          hideLabel={t('hidePassword')}
           autoComplete="current-password"
           required
         />

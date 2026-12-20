@@ -7,6 +7,7 @@ Versions follow [Semantic Versioning](https://semver.org/); v1.0.0 is tagged at 
 
 ### Added
 
+- Show/hide button on the password fields of the staff sign-in and change-password pages.
 - Online bKash payment: choose bKash at checkout and pay on bKash's page, with the result, "pay again" and the amount
   due on the order and tracking pages. The sandbox is labelled as a demo.
 - Chat assistant on every public page: answers about the menu, prices, budget and delivery with links to the dishes,

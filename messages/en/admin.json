@@ -190,6 +190,8 @@
     "loginIntro": "Sign in with your Mrittika work account.",
     "email": "Email",
     "password": "Password",
+    "showPassword": "Show password",
+    "hidePassword": "Hide password",
     "signIn": "Sign in",
     "signingIn": "Signing in…",
     "invalidCredentials": "That email and password do not match.",
