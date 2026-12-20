@@ -29,7 +29,8 @@ export function ChatPanel({ id, open, onClose }: ChatPanelProps) {
   const [messages, setMessages] = useState<ChatMessage[]>([]);
   const [draft, setDraft] = useState('');
   const input = useRef<HTMLInputElement>(null);
-  const end = useRef<HTMLDivElement>(null);
+  const log = useRef<HTMLDivElement>(null);
+  const question = useRef<HTMLDivElement>(null);
 
   const send = useMutation({
     mutationFn: async (body: { message: string; history: ReturnType<typeof historyOf> }) =>
@@ -57,7 +58,9 @@ export function ChatPanel({ id, open, onClose }: ChatPanelProps) {
     if (open) input.current?.focus();
   }, [open]);
   useEffect(() => {
-    end.current?.scrollIntoView({ block: 'end' });
+    // The latest question goes to the top, so a long answer is read from its first line.
+    if (log.current && question.current)
+      log.current.scrollTop = question.current.offsetTop - log.current.offsetTop;
   }, [messages, send.isPending, open]);
 
   function ask(text: string) {
@@ -97,6 +100,7 @@ export function ChatPanel({ id, open, onClose }: ChatPanelProps) {
       </header>
 
       <div
+        ref={log}
         role="log"
         aria-label={t('log')}
         aria-busy={send.isPending}
@@ -123,7 +127,11 @@ export function ChatPanel({ id, open, onClose }: ChatPanelProps) {
         ) : null}
         {messages.map((message, index) => (
           // The list only grows, so the position identifies a message.
-          <div key={index} className="flex flex-col gap-2">
+          <div
+            key={index}
+            ref={message.role === 'user' ? question : undefined}
+            className="flex flex-col gap-2"
+          >
             <Bubble role={message.role}>
               <ChatText text={message.content} />
             </Bubble>
@@ -135,7 +143,6 @@ export function ChatPanel({ id, open, onClose }: ChatPanelProps) {
             <span className="text-ink-muted">{t('thinking')}</span>
           </Bubble>
         ) : null}
-        <div ref={end} />
       </div>
 
       <form

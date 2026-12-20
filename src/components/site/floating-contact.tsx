@@ -20,7 +20,7 @@ export function FloatingContact({
   const t = useTranslations('contact');
   if (!phone && !whatsapp && !chat) return null;
   return (
-    <div className="fixed right-4 bottom-4 z-20 flex flex-col gap-3 sm:right-6 sm:bottom-6">
+    <div className="fixed right-4 bottom-4 z-20 flex flex-col gap-3 has-[[aria-expanded=true]]:z-50 sm:right-6 sm:bottom-6">
       {whatsapp ? (
         <a
           href={whatsappHref(whatsapp)}

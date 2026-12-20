@@ -1,7 +1,7 @@
 import { screen } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import { http, HttpResponse } from 'msw';
-import { beforeAll, describe, expect, it } from 'vitest';
+import { describe, expect, it } from 'vitest';
 
 import { ChatPanel } from '@/components/chat/chat-panel';
 
@@ -9,11 +9,6 @@ import { server } from '../msw/server';
 import { renderWithProviders } from './render';
 
 const show = () => renderWithProviders(<ChatPanel id="chat" open onClose={() => undefined} />);
-
-// jsdom has no layout, so no scrolling either.
-beforeAll(() => {
-  Element.prototype.scrollIntoView = () => undefined;
-});
 
 describe('ChatPanel', () => {
   it('asks a suggested question and links the dishes in the answer', async () => {
