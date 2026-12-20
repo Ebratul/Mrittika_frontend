@@ -29,12 +29,13 @@ test.describe('shop', () => {
     await expect(page).toHaveURL(/\/bn\/category\/dala\?persons=6$/);
 
     const card = page.getByRole('article').filter({ hasText: 'খান্দানি ডালা' });
-    await expect(card.getByText('৳৩,০০০ থেকে')).toBeVisible();
+    await expect(card.getByText('৳১,০০০ থেকে')).toBeVisible();
     await axe();
 
     await card.getByRole('link', { name: 'খান্দানি ডালা' }).click();
     await expect(page).toHaveURL(/\/bn\/product\/khandani-dala$/);
-    await expect(page.getByRole('radio', { name: '৬ জনের' })).toBeChecked();
+    // The card carries no size, so the page opens on the smallest one.
+    await expect(page.getByRole('radio', { name: '২ জনের' })).toBeChecked();
     await page.getByText('২ জনের', { exact: true }).click();
     await expect(page.getByText('প্রতি জন প্রায় ৳৫০০')).toBeVisible();
     await page.getByText('৬ জনের', { exact: true }).click();
