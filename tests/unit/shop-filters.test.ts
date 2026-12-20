@@ -70,6 +70,18 @@ describe('shop filters in the URL', () => {
     expect(withChange(onPage3, { page: 4 }).page).toBe(4);
   });
 
+  it('asks for single dishes when the count is one person', () => {
+    const single = parseFilters(new URLSearchParams('persons=1'));
+    expect(single.persons).toBe(1);
+    expect(hrefWith('/shop', single)).toBe('/shop?persons=1');
+    expect(toProductQuery(single)).toEqual({
+      page: 1,
+      pageSize: 12,
+      sort: 'default',
+      kind: 'ITEM',
+    });
+  });
+
   it('turns filters into the API query, omitting the ones that are off', () => {
     expect(toProductQuery(DEFAULT_FILTERS)).toEqual({ page: 1, pageSize: 12, sort: 'default' });
     expect(

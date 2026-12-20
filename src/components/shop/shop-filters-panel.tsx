@@ -5,7 +5,7 @@ import { useFormatter, useTranslations } from 'next-intl';
 import { type SyntheticEvent, useOptimistic, useState, useTransition } from 'react';
 
 import { cn } from '@/lib/cn';
-import { PERSON_COUNTS } from '@/lib/shop-filters';
+import { SINGLE_PERSON } from '@/lib/shop-filters';
 
 import { useShopNav } from './shop-nav';
 
@@ -100,7 +100,7 @@ function PriceRange() {
   );
 }
 
-function FilterControls({ showPersons }: { showPersons: boolean }) {
+function FilterControls({ personCounts }: { personCounts: readonly number[] }) {
   const t = useTranslations('shop');
   const format = useFormatter();
   const { filters, change, reset } = useShopNav();
@@ -113,17 +113,19 @@ function FilterControls({ showPersons }: { showPersons: boolean }) {
 
   return (
     <div className="flex flex-col gap-5">
-      {showPersons ? (
+      {personCounts.length > 0 ? (
         <fieldset>
           <legend className={heading}>{t('persons')}</legend>
           <div className="flex flex-wrap gap-1.5">
-            {PERSON_COUNTS.map((count) => {
+            {personCounts.map((count) => {
               const on = filters.persons === count;
               return (
                 <button
                   key={count}
                   type="button"
                   aria-pressed={on}
+                  aria-label={count === SINGLE_PERSON ? t('singleDish') : undefined}
+                  title={count === SINGLE_PERSON ? t('singleDish') : undefined}
                   onClick={() => {
                     change({ persons: on ? null : count });
                   }}
@@ -175,7 +177,7 @@ function FilterControls({ showPersons }: { showPersons: boolean }) {
  * Which results show. On a phone the controls fold into a <details>, which works before hydration; on wide
  * screens they are a sidebar that is always open. Only one of the two is ever displayed.
  */
-export function ShopFiltersPanel({ showPersons }: { showPersons: boolean }) {
+export function ShopFiltersPanel({ personCounts }: { personCounts: readonly number[] }) {
   const t = useTranslations('shop');
   const title = (
     <>
@@ -190,7 +192,7 @@ export function ShopFiltersPanel({ showPersons }: { showPersons: boolean }) {
           {title}
         </summary>
         <div className="border-t border-line p-4">
-          <FilterControls showPersons={showPersons} />
+          <FilterControls personCounts={personCounts} />
         </div>
       </details>
       <section
@@ -201,7 +203,7 @@ export function ShopFiltersPanel({ showPersons }: { showPersons: boolean }) {
           {title}
         </h2>
         <div className="p-4">
-          <FilterControls showPersons={showPersons} />
+          <FilterControls personCounts={personCounts} />
         </div>
       </section>
     </>

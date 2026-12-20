@@ -4,7 +4,9 @@
  */
 export const PAGE_SIZES = [9, 12, 18, 24] as const;
 export const SORTS = ['default', 'price_asc', 'price_desc', 'newest', 'popular'] as const;
-export const PERSON_COUNTS = [2, 3, 4, 6, 8, 10] as const;
+/** One person means single dishes; every other count is a dala size. */
+export const SINGLE_PERSON = 1;
+export const PERSON_COUNTS = [SINGLE_PERSON, 2, 3, 4, 6, 8, 10] as const;
 /** grid: three across; compact: four smaller cards across; list: one wide row per dish. */
 export const VIEWS = ['grid', 'compact', 'list'] as const;
 
@@ -111,6 +113,12 @@ export function hrefWith(pathname: string, filters: ShopFilters): string {
   return query ? `${pathname}?${query}` : pathname;
 }
 
+/** Dalas start at two persons, so one person asks the API for single dishes instead of a dala size. */
+function personsQuery(persons: number | null) {
+  if (persons === null) return {};
+  return persons === SINGLE_PERSON ? { kind: 'ITEM' as const } : { persons };
+}
+
 /** The query GET /products takes for these filters. */
 export function toProductQuery(filters: ShopFilters) {
   return {
@@ -118,7 +126,7 @@ export function toProductQuery(filters: ShopFilters) {
     pageSize: filters.pageSize,
     sort: filters.sort,
     ...(filters.q ? { q: filters.q } : {}),
-    ...(filters.persons !== null ? { persons: filters.persons } : {}),
+    ...personsQuery(filters.persons),
     ...(filters.inStock ? { inStock: 'true' as const } : {}),
     ...(filters.hot ? { isHot: 'true' as const } : {}),
     ...(filters.priceMin !== null ? { priceMin: String(filters.priceMin) } : {}),

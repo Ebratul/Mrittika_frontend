@@ -12,7 +12,13 @@ import type { Locale } from '@/i18n/routing';
 import { getProducts, type ProductSummary } from '@/lib/api/catalog';
 import { getCategories } from '@/lib/api/public';
 import { Routes } from '@/lib/routes';
-import { DEFAULT_FILTERS, hrefWith, type ShopFilters } from '@/lib/shop-filters';
+import {
+  DEFAULT_FILTERS,
+  hrefWith,
+  PERSON_COUNTS,
+  type ShopFilters,
+  SINGLE_PERSON,
+} from '@/lib/shop-filters';
 
 import { CategoryPromo } from './category-promo';
 import { CategoryStrip } from './category-strip';
@@ -48,7 +54,13 @@ export async function ShopPage({
     getProducts(locale, filters, category ? { category: category.slug } : {}),
     getCategories(locale),
   ]);
-  const showPersons = category === null || category.isDala;
+  // A dala category has no single dishes, and the other categories have no dala sizes.
+  const personCounts =
+    category === null
+      ? PERSON_COUNTS
+      : category.isDala
+        ? PERSON_COUNTS.filter((count) => count !== SINGLE_PERSON)
+        : [];
   const lastPage = page.meta.page >= page.meta.totalPages;
   const short = category !== null && page.meta.total > 0 && page.meta.total < SHORT_LISTING;
   const more: ProductSummary[] = short
@@ -80,7 +92,7 @@ export async function ShopPage({
       <ShopNavProvider filters={filters} pathname={pathname}>
         <div className="mt-6 grid gap-6 lg:grid-cols-[16rem_minmax(0,1fr)] lg:items-start">
           <aside>
-            <ShopFiltersPanel showPersons={showPersons} />
+            <ShopFiltersPanel personCounts={personCounts} />
           </aside>
           <div className="flex min-w-0 flex-col gap-5">
             <ShopToolbar total={page.meta.total} />

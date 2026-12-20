@@ -27,11 +27,13 @@ export function catalogHandlers(origin: string) {
       const q = params.get('q')?.toLowerCase() ?? '';
       const category = params.get('category');
       const persons = params.get('persons');
+      const kind = params.get('kind');
       const page = Number(params.get('page') ?? '1');
       const pageSize = Number(params.get('pageSize') ?? '12');
       const matches = catalogProducts.filter(
         (item) =>
           [item.nameBn, item.nameEn ?? ''].some((name) => name.toLowerCase().includes(q)) &&
+          (!kind || item.kind === kind) &&
           (!category || item.category.slug === category) &&
           (!persons || item.variants.some((variant) => String(variant.persons) === persons)) &&
           (params.get('isHot') !== 'true' || item.isHot) &&
