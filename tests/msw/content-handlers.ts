@@ -77,6 +77,9 @@ export function contentHandlers(origin: string) {
     http.get(`${api}/site-settings`, () =>
       HttpResponse.json({ 'order.minLeadHours': 24, 'order.sameDayAllowed': false }),
     ),
+    http.get(`${api}/payments/methods`, () =>
+      HttpResponse.json({ bkash: { online: true, demo: true } }),
+    ),
     http.get(`${api}/chat`, () => HttpResponse.json({ enabled: true })),
     http.post(`${api}/chat`, () => HttpResponse.json(chatReply)),
     http.get(`${api}/delivery-zones`, () => HttpResponse.json([])),

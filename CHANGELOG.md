@@ -7,6 +7,8 @@ Versions follow [Semantic Versioning](https://semver.org/); v1.0.0 is tagged at 
 
 ### Added
 
+- Online bKash payment: choose bKash at checkout and pay on bKash's page, with the result, "pay again" and the amount
+  due on the order and tracking pages. The sandbox is labelled as a demo.
 - Chat assistant on every public page: answers about the menu, prices, budget and delivery with links to the dishes,
   and an admin page (Settings → Chatbot) for the AI provider, model names, API keys and a connection test.
 - Phase 13: admin orders with status tabs and counts, filters (date, area, rider, payment, source, search), a list

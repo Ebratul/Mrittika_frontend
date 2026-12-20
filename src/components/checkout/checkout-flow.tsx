@@ -20,6 +20,7 @@ import {
   useCart,
   useHydrated,
 } from '@/lib/cart';
+import { payWithBkash } from '@/lib/checkout/bkash';
 import { rememberLastOrder } from '@/lib/checkout/order-lines';
 import { useCheckoutSettings } from '@/lib/checkout/queries';
 import {
@@ -33,7 +34,7 @@ import {
   isCheckoutStep,
   STEP_FIELDS,
 } from '@/lib/checkout/schema';
-import { merchantNumber } from '@/lib/checkout/settings';
+import { isOffered } from '@/lib/checkout/settings';
 import { formatTaka } from '@/lib/format';
 import { Routes } from '@/lib/routes';
 
@@ -111,8 +112,8 @@ export function CheckoutFlow() {
 
   const intent = useWatch({ control, name: 'paymentIntent' });
   useEffect(() => {
-    if (intent !== 'COD' && merchantNumber(intent, settings) === null)
-      setValue('paymentIntent', 'COD');
+    if (!isOffered(intent, settings)) setValue('paymentIntent', 'COD');
+    setValue('bkashOnline', settings.bkashOnline);
   }, [intent, settings, setValue]);
 
   async function onNext(event: SyntheticEvent<HTMLFormElement>) {
@@ -124,7 +125,12 @@ export function CheckoutFlow() {
     if (next) goTo(next);
   }
 
-  function onPlaced(order: { orderNo: string; phone: string; paymentIntent: string }) {
+  async function onPlaced(order: {
+    orderNo: string;
+    phone: string;
+    paymentIntent: string;
+    payNow: boolean;
+  }) {
     setPlaced(true);
     rememberLastOrder(order.orderNo, order.phone);
     track('purchase', {
@@ -133,6 +139,15 @@ export function CheckoutFlow() {
       paymentIntent: order.paymentIntent,
     });
     useCart.getState().clear();
+    if (order.payNow) {
+      // The order exists whatever happens here; its page offers the payment again.
+      const opened = await payWithBkash(order.orderNo, order.phone).catch(() => null);
+      if (opened) return;
+      if (opened === null) {
+        router.replace(Routes.orderPayment(order.orderNo, 'failed'));
+        return;
+      }
+    }
     router.replace(Routes.order(order.orderNo));
   }
 
@@ -177,7 +192,7 @@ export function CheckoutFlow() {
               form={form}
               lines={lines}
               subtotal={subtotal}
-              onPlaced={onPlaced}
+              onPlaced={(order) => void onPlaced(order)}
               goTo={goTo}
             />
           ) : (

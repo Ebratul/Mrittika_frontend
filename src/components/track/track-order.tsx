@@ -5,11 +5,13 @@ import { useQuery } from '@tanstack/react-query';
 import { useLocale, useTranslations } from 'next-intl';
 import { type SyntheticEvent, useState } from 'react';
 
+import { BkashPayment } from '@/components/checkout/bkash-payment';
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
 import { Skeleton } from '@/components/ui/skeleton';
 import type { Locale } from '@/i18n/routing';
 import { ApiError } from '@/lib/api/errors';
+import { rememberLastOrder } from '@/lib/checkout/order-lines';
 import { fetchTrackedOrder } from '@/lib/checkout/queries';
 import { normalizeBdPhone } from '@/lib/phone';
 
@@ -60,6 +62,8 @@ export function TrackOrder({ initialOrderNo = '' }: { initialOrderNo?: string })
     if (next.orderNo || next.phone || !phone) return;
     setOrderNoInput(orderNo);
     setLookup({ orderNo, phone });
+    // Coming back from bKash lands on the order page, which then shows the order without asking again.
+    rememberLastOrder(orderNo, phone);
   }
 
   const failure =
@@ -115,6 +119,7 @@ export function TrackOrder({ initialOrderNo = '' }: { initialOrderNo?: string })
         ) : result.data ? (
           <div className="flex flex-col gap-4">
             <h2 className="text-xl font-semibold tabular">{result.data.orderNo}</h2>
+            <BkashPayment order={result.data} phone={lookup.phone} />
             <OrderStatus order={result.data} />
           </div>
         ) : null}

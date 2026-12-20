@@ -24,11 +24,22 @@ export const checkoutSchema = z
     notes: z.string().trim().max(1000, 'notesLong'),
     paymentIntent: z.enum(PAYMENT_INTENTS, { message: 'payment' }),
     trxId: z.string().trim(),
+    /** Follows the site's settings, not typed by anyone: bKash is then paid after ordering. */
+    bkashOnline: z.boolean(),
   })
   .superRefine((values, context) => {
-    if (values.paymentIntent !== 'COD' && !/^[A-Za-z0-9]{6,30}$/.test(values.trxId))
+    if (needsTrxId(values) && !/^[A-Za-z0-9]{6,30}$/.test(values.trxId))
       context.addIssue({ code: 'custom', path: ['trxId'], message: 'trxId' });
   });
+
+/** Money sent by hand is matched by its transaction id; cash and bKash's own page need none. */
+export function needsTrxId(values: {
+  paymentIntent: PaymentIntent;
+  bkashOnline: boolean;
+}): boolean {
+  if (values.paymentIntent === 'COD') return false;
+  return !(values.paymentIntent === 'BKASH' && values.bkashOnline);
+}
 
 export type CheckoutInput = z.input<typeof checkoutSchema>;
 export type CheckoutValues = z.output<typeof checkoutSchema>;
@@ -59,6 +70,7 @@ export const EMPTY_CHECKOUT: CheckoutInput = {
   notes: '',
   paymentIntent: 'COD',
   trxId: '',
+  bkashOnline: false,
 };
 
 export const checkoutResolver: Resolver<CheckoutInput, unknown, CheckoutValues> = (values) => {

@@ -20,6 +20,8 @@ export const Routes = {
   category: (slug: string) => `/category/${encodeURIComponent(slug)}`,
   product: (slug: string) => `/product/${encodeURIComponent(slug)}`,
   order: (orderNo: string) => `/order/${encodeURIComponent(orderNo)}`,
+  orderPayment: (orderNo: string, outcome: string) =>
+    `/order/${encodeURIComponent(orderNo)}?payment=${encodeURIComponent(outcome)}`,
   trackOrder: (orderNo: string) => `/track?orderNo=${encodeURIComponent(orderNo)}`,
   accountOrder: (orderNo: string) => `/account/orders/${encodeURIComponent(orderNo)}`,
 } as const;

@@ -1,9 +1,11 @@
 import type { Metadata } from 'next';
 import { notFound } from 'next/navigation';
 import { getTranslations } from 'next-intl/server';
+import { Suspense } from 'react';
 
 import { OrderSuccess } from '@/components/checkout/order-success';
 import { Breadcrumb } from '@/components/ui/breadcrumb';
+import { Skeleton } from '@/components/ui/skeleton';
 import { staticLocale } from '@/i18n/static-locale';
 import { getShellData } from '@/lib/api/public';
 import { Routes } from '@/lib/routes';
@@ -38,7 +40,9 @@ export default async function OrderPage({ params }: Props) {
       <h1 className="mt-4 mb-6 text-3xl font-semibold tabular sm:text-4xl">
         {t('title', { orderNo })}
       </h1>
-      <OrderSuccess orderNo={orderNo} whatsapp={profile?.whatsapp ?? null} />
+      <Suspense fallback={<Skeleton className="h-96" />}>
+        <OrderSuccess orderNo={orderNo} whatsapp={profile?.whatsapp ?? null} />
+      </Suspense>
     </div>
   );
 }

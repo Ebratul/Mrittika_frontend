@@ -5,8 +5,13 @@ import { type UseFormReturn, useWatch } from 'react-hook-form';
 
 import { Input } from '@/components/ui/input';
 import type { Locale } from '@/i18n/routing';
-import { type CheckoutInput, type CheckoutValues, PAYMENT_INTENTS } from '@/lib/checkout/schema';
-import { type CheckoutSettings, merchantNumber } from '@/lib/checkout/settings';
+import {
+  type CheckoutInput,
+  type CheckoutValues,
+  needsTrxId,
+  PAYMENT_INTENTS,
+} from '@/lib/checkout/schema';
+import { type CheckoutSettings, isOffered, merchantNumber } from '@/lib/checkout/settings';
 import { cn } from '@/lib/cn';
 import { toBanglaDigits } from '@/lib/format';
 
@@ -26,7 +31,9 @@ export function PaymentStep({
   } = form;
   const error = (key: string | undefined) => (key ? t(`errors.${key}`) : undefined);
   const selected = useWatch({ control, name: 'paymentIntent' });
-  const selectedNumber = merchantNumber(selected, settings);
+  const typesTrxId =
+    isOffered(selected, settings) &&
+    needsTrxId({ paymentIntent: selected, bkashOnline: settings.bkashOnline });
 
   return (
     <div className="flex flex-col gap-5">
@@ -34,15 +41,17 @@ export function PaymentStep({
         <legend className="mb-2 text-xl font-semibold">{t('payment.heading')}</legend>
         {PAYMENT_INTENTS.map((intent) => {
           const number = merchantNumber(intent, settings);
-          const disabled = intent !== 'COD' && number === null;
+          const disabled = !isOffered(intent, settings);
           const body =
             intent === 'COD'
               ? t('payment.codBody')
-              : number === null
-                ? t('payment.notSet')
-                : t('payment.manualBody', {
-                    number: locale === 'bn' ? toBanglaDigits(number) : number,
-                  });
+              : intent === 'BKASH' && settings.bkashOnline
+                ? t(settings.bkashDemo ? 'payment.bkashDemoBody' : 'payment.bkashOnlineBody')
+                : number === null
+                  ? t('payment.notSet')
+                  : t('payment.manualBody', {
+                      number: locale === 'bn' ? toBanglaDigits(number) : number,
+                    });
           return (
             <label
               key={intent}
@@ -74,7 +83,7 @@ export function PaymentStep({
         ) : null}
       </fieldset>
 
-      {selected !== 'COD' && selectedNumber !== null ? (
+      {typesTrxId ? (
         <Input
           label={t('payment.trxId')}
           hint={t('payment.trxIdHint')}

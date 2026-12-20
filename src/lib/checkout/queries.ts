@@ -14,7 +14,12 @@ export function useCheckoutSettings() {
     queryFn: async ({ signal }) =>
       unwrap(await browserApi.GET('/api/v1/site-settings', { signal })),
   });
-  return { ...query, settings: readCheckoutSettings(query.data) };
+  const methods = useQuery({
+    queryKey: ['payment-methods'],
+    queryFn: async ({ signal }) =>
+      unwrap(await browserApi.GET('/api/v1/payments/methods', { signal })),
+  });
+  return { ...query, settings: readCheckoutSettings(query.data, methods.data) };
 }
 
 export function useDeliveryZones(locale: Locale) {

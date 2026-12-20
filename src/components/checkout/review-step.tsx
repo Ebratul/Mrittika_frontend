@@ -21,6 +21,7 @@ import {
   checkoutSchema,
   type CheckoutStep,
   type CheckoutValues,
+  needsTrxId,
   STEP_FIELDS,
 } from '@/lib/checkout/schema';
 import { toScheduledAt } from '@/lib/checkout/slots';
@@ -92,7 +93,12 @@ export function ReviewStep({
   form: UseFormReturn<CheckoutInput, unknown, CheckoutValues>;
   lines: readonly CartLine[];
   subtotal: number;
-  onPlaced: (order: { orderNo: string; phone: string; paymentIntent: string }) => void;
+  onPlaced: (order: {
+    orderNo: string;
+    phone: string;
+    paymentIntent: string;
+    payNow: boolean;
+  }) => void;
   goTo: (step: CheckoutStep) => void;
 }) {
   const t = useTranslations('checkout');
@@ -183,7 +189,7 @@ export function ReviewStep({
       address: { line: values.address, landmark: values.landmark || null },
       scheduledAt,
       paymentIntent: values.paymentIntent,
-      ...(values.paymentIntent === 'COD' ? {} : { trxId: values.trxId }),
+      ...(needsTrxId(values) ? { trxId: values.trxId } : {}),
       expectedSubtotal: fromPaisa(subtotal),
       items,
       locale,
@@ -207,6 +213,7 @@ export function ReviewStep({
           orderNo: data.orderNo,
           phone: values.phone,
           paymentIntent: values.paymentIntent,
+          payNow: values.paymentIntent === 'BKASH' && values.bkashOnline,
         });
         return;
       }
@@ -254,9 +261,9 @@ export function ReviewStep({
         )}
         {row(
           t('review.payment'),
-          values.paymentIntent === 'COD'
-            ? t('payment.COD')
-            : `${t(`payment.${values.paymentIntent}`)} · ${values.trxId}`,
+          needsTrxId(values)
+            ? `${t(`payment.${values.paymentIntent}`)} · ${values.trxId}`
+            : t(`payment.${values.paymentIntent}`),
           'payment',
         )}
       </dl>
@@ -389,7 +396,11 @@ export function ReviewStep({
         onClick={() => void place()}
         disabled={busy || priceChanged || !quote.isSuccess}
       >
-        {busy ? t('review.placing') : t('review.place')}
+        {busy
+          ? t('review.placing')
+          : values.paymentIntent === 'BKASH' && values.bkashOnline
+            ? t('review.placeAndPay')
+            : t('review.place')}
       </Button>
     </div>
   );

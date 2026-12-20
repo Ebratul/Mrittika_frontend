@@ -156,7 +156,9 @@
       "manualBody": "Send money to {number}, then enter the transaction ID below.",
       "notSet": "The merchant number has not been set yet, so this is off for now.",
       "trxId": "Transaction ID (TrxID)",
-      "trxIdHint": "The ID in the SMS you get after sending the money"
+      "trxIdHint": "The ID in the SMS you get after sending the money",
+      "bkashOnlineBody": "Pay on bKash's page right after you order.",
+      "bkashDemoBody": "Demo: opens bKash's test page. No real money is taken."
     },
     "review": {
       "heading": "Check before you order",
@@ -177,7 +179,8 @@
       "place": "Place order",
       "placing": "Placing your order…",
       "editCart": "Change the cart",
-      "retry": "Try again"
+      "retry": "Try again",
+      "placeAndPay": "Place order and pay with bKash"
     },
     "errors": {
       "name": "Enter your name",
@@ -245,5 +248,21 @@
     "paid": "Paid",
     "due": "Due",
     "pendingNote": "Once the delivery charge is set we send you the full total by phone or SMS."
+  },
+  "onlinePayment": {
+    "heading": "Pay with bKash",
+    "body": "You type your number and PIN on bKash's own page.",
+    "demo": "Demo payment: this opens bKash's test page and no real money is taken.",
+    "deliveryLater": "The delivery charge is added later and paid on delivery.",
+    "pay": "Pay {amount} with bKash",
+    "opening": "Opening bKash…",
+    "unavailable": "bKash could not be opened. Try again, or pay when the food arrives.",
+    "checking": "An earlier payment for this order is still being checked. Please call us before paying again.",
+    "outcome": {
+      "success": "Your bKash payment is received. Thank you!",
+      "failed": "The bKash payment did not go through. Your order is safe: try again below, or pay when the food arrives.",
+      "cancelled": "You cancelled the bKash payment. Your order is safe: pay below, or when the food arrives.",
+      "pending": "bKash has not confirmed the payment yet. If money left your account, do not pay again; we will check it when we call you."
+    }
   }
 }
