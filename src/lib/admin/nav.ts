@@ -27,6 +27,7 @@ export const NAV_ITEM_IDS = [
   'pages',
   'siteSettings',
   'businessProfile',
+  'chatbot',
   'deliveryZones',
   'riders',
   'cashBook',
@@ -99,6 +100,12 @@ export const NAV_ITEMS: readonly NavItem[] = [
   {
     id: 'businessProfile',
     href: '/admin/settings/business-profile',
+    group: 'settings',
+    permission: 'settings:manage',
+  },
+  {
+    id: 'chatbot',
+    href: '/admin/settings/chatbot',
     group: 'settings',
     permission: 'settings:manage',
   },

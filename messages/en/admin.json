@@ -143,7 +143,8 @@
       "inventoryItems": "Stock items",
       "consumption": "Kitchen consumption",
       "staff": "Staff and roles",
-      "audit": "Audit log"
+      "audit": "Audit log",
+      "chatbot": "Chatbot"
     },
     "roles": {
       "SUPER_ADMIN": "Owner (super admin)",
@@ -180,7 +181,8 @@
       "siteSettings": "Site settings",
       "businessProfile": "Business profile",
       "deliveryZones": "Delivery zones",
-      "riders": "Riders"
+      "riders": "Riders",
+      "chatbot": "Chatbot"
     }
   },
   "adminAuth": {
@@ -613,6 +615,64 @@
       "status": "Status",
       "active": "Working",
       "activeHint": "While off, new orders cannot be assigned."
+    },
+    "chatbot": {
+      "title": "Chatbot",
+      "intro": "The assistant on the website: switch it on, and choose the AI provider, models and keys.",
+      "general": "General",
+      "llm": "Language model (LLM)",
+      "embedding": "Embedding model",
+      "langsmith": "LangSmith (optional)",
+      "agentMissing": "The chat service is not connected: set CHATBOT_AGENT_URL and CHATBOT_AGENT_TOKEN on the server. Until then the website shows no chat.",
+      "encryptionMissing": "API keys cannot be saved yet: set SETTINGS_ENCRYPTION_KEY on the server.",
+      "keyStored": "A key is saved ({hint}). Leave empty to keep it, or type a new one.",
+      "removeKey": "Remove the saved {name}",
+      "fields": {
+        "enabled": "Show the chat on the website",
+        "dailyModelReplies": "AI replies per day, at most",
+        "instructions": "Extra instructions for the assistant",
+        "apiKey": "LLM API key",
+        "model": "LLM model name",
+        "baseUrl": "LLM API address",
+        "embeddingModel": "Embedding model name",
+        "embeddingApiKey": "Embedding API key",
+        "embeddingBaseUrl": "Embedding API address",
+        "langsmithApiKey": "LangSmith API key",
+        "langsmithProject": "LangSmith project"
+      },
+      "hints": {
+        "enabled": "Without an API key it still answers menu, price and delivery questions from built-in rules.",
+        "dailyModelReplies": "Keeps the AI bill in check. Beyond it, the built-in rules answer until a day has passed.",
+        "instructions": "For example the tone, or something to mention. Dishes and prices always come from the menu.",
+        "apiKey": "From your AI provider. It is stored encrypted and never shown again.",
+        "model": "Exactly as the provider writes it.",
+        "baseUrl": "Leave empty for OpenAI. For another OpenAI-compatible provider, its address.",
+        "embeddingModel": "Finds the dishes closest to a question. May be left empty.",
+        "embeddingApiKey": "Leave empty to use the LLM key. Needed when the embedding address is different.",
+        "embeddingBaseUrl": "Leave empty to use the LLM address.",
+        "langsmithApiKey": "Records conversations in your LangSmith account, so you can see how answers were made.",
+        "langsmithProject": "Leave empty for mrittika-rag-agent."
+      },
+      "check": {
+        "title": "Connection test",
+        "intro": "Sends one small request with the saved settings. Save first.",
+        "run": "Test the connection",
+        "running": "Testing…",
+        "parts": {
+          "agent": "Chat service",
+          "model": "Language model",
+          "embeddings": "Embedding model"
+        },
+        "results": {
+          "ok": "Working",
+          "not_configured": "Not set up",
+          "invalid_key": "The API key was refused",
+          "not_found": "No such model or address",
+          "rate_limited": "Limit reached or no credit left",
+          "unreachable": "No answer",
+          "rejected": "The provider refused the request"
+        }
+      }
     }
   }
 }

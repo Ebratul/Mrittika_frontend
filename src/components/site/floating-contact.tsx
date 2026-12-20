@@ -1,21 +1,24 @@
 import { PhoneIcon, WhatsappLogoIcon } from '@phosphor-icons/react/ssr';
 import { useTranslations } from 'next-intl';
 
+import { ChatLauncher } from '@/components/chat/chat-launcher';
 import { telHref, whatsappHref } from '@/lib/contact';
 
 const bubble =
   'inline-flex size-12 items-center justify-center rounded-full shadow-overlay transition-transform duration-150 hover:-translate-y-0.5';
 
-/** Most orders still start with a call or a WhatsApp message, so both stay one tap away. */
+/** Most orders still start with a call or a WhatsApp message, so both stay one tap away, beside the chat. */
 export function FloatingContact({
   phone,
   whatsapp,
+  chat,
 }: {
   phone: string | null;
   whatsapp: string | null;
+  chat: boolean;
 }) {
   const t = useTranslations('contact');
-  if (!phone && !whatsapp) return null;
+  if (!phone && !whatsapp && !chat) return null;
   return (
     <div className="fixed right-4 bottom-4 z-20 flex flex-col gap-3 sm:right-6 sm:bottom-6">
       {whatsapp ? (
@@ -40,6 +43,7 @@ export function FloatingContact({
           <PhoneIcon aria-hidden weight="duotone" className="size-6" />
         </a>
       ) : null}
+      {chat ? <ChatLauncher className={`${bubble} bg-clay-700 text-rice-50`} /> : null}
     </div>
   );
 }

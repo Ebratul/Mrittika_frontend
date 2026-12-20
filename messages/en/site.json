@@ -47,6 +47,25 @@
     "whatsapp": "Message us on WhatsApp",
     "call": "Call us"
   },
+  "chat": {
+    "title": "Mrittika assistant",
+    "subtitle": "Ask about the menu, prices and delivery",
+    "open": "Open the chat",
+    "close": "Close the chat",
+    "log": "Conversation",
+    "greeting": "Hello! What would you like to eat today? Ask me about dishes, prices, delivery or bookings.",
+    "placeholder": "Write your question…",
+    "send": "Send",
+    "thinking": "Looking at the menu…",
+    "failed": "I could not answer just now. Please try again in a moment.",
+    "busy": "That was a lot of questions at once. Please try again a little later.",
+    "suggestions": {
+      "today": "What is available today?",
+      "budget": "What can I get within 1000 taka?",
+      "delivery": "Where do you deliver?",
+      "event": "Do you cater for weddings?"
+    }
+  },
   "common": {
     "skipToContent": "Skip to content",
     "loading": "Loading…",

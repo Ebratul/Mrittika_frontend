@@ -48,7 +48,7 @@ export const viewport: Viewport = { themeColor: '#fbf7f0', width: 'device-width'
 export default async function LocaleLayout({ children, params }: LayoutProps) {
   const locale = staticLocale((await params).locale);
 
-  const [t, { profile, categories }] = await Promise.all([
+  const [t, { profile, categories, chat }] = await Promise.all([
     getTranslations({ locale, namespace: 'common' }),
     getShellData(locale),
   ]);
@@ -81,7 +81,7 @@ export default async function LocaleLayout({ children, params }: LayoutProps) {
                 categories={categories}
                 year={new Date().getFullYear()}
               />
-              <FloatingContact phone={phone} whatsapp={profile?.whatsapp ?? null} />
+              <FloatingContact phone={phone} whatsapp={profile?.whatsapp ?? null} chat={chat} />
             </HideInAdmin>
           </Providers>
         </NextIntlClientProvider>

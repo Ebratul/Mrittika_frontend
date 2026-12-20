@@ -217,6 +217,44 @@ export interface paths {
         patch: operations["AdminCategoriesController_update_v1"];
         trace?: never;
     };
+    "/api/v1/admin/chatbot": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Chatbot settings; keys only as a hint of their last characters */
+        get: operations["ChatbotAdminController_get_v1"];
+        /**
+         * Replace the chatbot settings
+         * @description A key that is left out stays as it is, null removes it. A key must be sent again when the address it goes to changes.
+         */
+        put: operations["ChatbotAdminController_save_v1"];
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/admin/chatbot/check": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** Try the saved keys and models with one small request each */
+        post: operations["ChatbotAdminController_check_v1"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/api/v1/admin/customers": {
         parameters: {
             query?: never;
@@ -2099,6 +2137,27 @@ export interface paths {
         get: operations["CatalogPublicController_categories_v1"];
         put?: never;
         post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/chat": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Whether the website shows the chat */
+        get: operations["ChatbotController_status_v1"];
+        put?: never;
+        /**
+         * Ask the menu assistant
+         * @description Answers from the live menu and site pages. Nothing is stored: the caller sends the earlier turns.
+         */
+        post: operations["ChatbotController_reply_v1"];
         delete?: never;
         options?: never;
         head?: never;
@@ -4101,6 +4160,250 @@ export interface operations {
             };
             /** @description UNPROCESSABLE */
             422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+        };
+    };
+    ChatbotAdminController_get_v1: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Chatbot settings */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        /** @description CHATBOT_AGENT_URL is set on the server */
+                        agentConfigured: boolean;
+                        /**
+                         * @description Last characters of the stored key, or null while none is stored
+                         * @example …a1B2
+                         */
+                        apiKeyHint: string | null;
+                        /**
+                         * Format: uri
+                         * @example https://api.openai.com/v1
+                         */
+                        baseUrl: string | null;
+                        /** @description SETTINGS_ENCRYPTION_KEY is set on the server */
+                        canStoreKeys: boolean;
+                        dailyModelReplies: number;
+                        /**
+                         * @description Last characters of the stored key, or null while none is stored
+                         * @example …a1B2
+                         */
+                        embeddingApiKeyHint: string | null;
+                        /**
+                         * Format: uri
+                         * @example https://api.openai.com/v1
+                         */
+                        embeddingBaseUrl: string | null;
+                        embeddingModel: string | null;
+                        enabled: boolean;
+                        instructions: string | null;
+                        /**
+                         * @description Last characters of the stored key, or null while none is stored
+                         * @example …a1B2
+                         */
+                        langsmithApiKeyHint: string | null;
+                        langsmithProject: string | null;
+                        model: string | null;
+                    };
+                };
+            };
+            /** @description UNAUTHORIZED */
+            401: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+            /** @description FORBIDDEN */
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+        };
+    };
+    ChatbotAdminController_save_v1: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": {
+                    apiKey?: string | null;
+                    /**
+                     * Format: uri
+                     * @example https://api.openai.com/v1
+                     */
+                    baseUrl: string | null;
+                    dailyModelReplies: number;
+                    embeddingApiKey?: string | null;
+                    /**
+                     * Format: uri
+                     * @example https://api.openai.com/v1
+                     */
+                    embeddingBaseUrl: string | null;
+                    embeddingModel: string | null;
+                    enabled: boolean;
+                    instructions: string | null;
+                    langsmithApiKey?: string | null;
+                    langsmithProject: string | null;
+                    model: string | null;
+                };
+            };
+        };
+        responses: {
+            /** @description Chatbot settings */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        /** @description CHATBOT_AGENT_URL is set on the server */
+                        agentConfigured: boolean;
+                        /**
+                         * @description Last characters of the stored key, or null while none is stored
+                         * @example …a1B2
+                         */
+                        apiKeyHint: string | null;
+                        /**
+                         * Format: uri
+                         * @example https://api.openai.com/v1
+                         */
+                        baseUrl: string | null;
+                        /** @description SETTINGS_ENCRYPTION_KEY is set on the server */
+                        canStoreKeys: boolean;
+                        dailyModelReplies: number;
+                        /**
+                         * @description Last characters of the stored key, or null while none is stored
+                         * @example …a1B2
+                         */
+                        embeddingApiKeyHint: string | null;
+                        /**
+                         * Format: uri
+                         * @example https://api.openai.com/v1
+                         */
+                        embeddingBaseUrl: string | null;
+                        embeddingModel: string | null;
+                        enabled: boolean;
+                        instructions: string | null;
+                        /**
+                         * @description Last characters of the stored key, or null while none is stored
+                         * @example …a1B2
+                         */
+                        langsmithApiKeyHint: string | null;
+                        langsmithProject: string | null;
+                        model: string | null;
+                    };
+                };
+            };
+            /** @description VALIDATION_FAILED */
+            400: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+            /** @description UNAUTHORIZED */
+            401: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+            /** @description FORBIDDEN */
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+            /** @description UNPROCESSABLE: the address changed and the key was not sent again */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+            /** @description SERVICE_UNAVAILABLE: the server has no SETTINGS_ENCRYPTION_KEY */
+            503: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+        };
+    };
+    ChatbotAdminController_check_v1: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Result per part */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        /** @enum {string} */
+                        agent: "ok" | "not_configured" | "unreachable";
+                        /** @enum {string} */
+                        embeddings: "ok" | "not_configured" | "invalid_key" | "not_found" | "rate_limited" | "unreachable" | "rejected";
+                        /** @enum {string} */
+                        model: "ok" | "not_configured" | "invalid_key" | "not_found" | "rate_limited" | "unreachable" | "rejected";
+                    };
+                };
+            };
+            /** @description UNAUTHORIZED */
+            401: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+            /** @description FORBIDDEN */
+            403: {
                 headers: {
                     [name: string]: unknown;
                 };
@@ -16442,6 +16745,102 @@ export interface operations {
                         /** @enum {string} */
                         type: "DALA" | "A_LA_CARTE" | "SEASONAL" | "PROGRAM" | "SET";
                     }[];
+                };
+            };
+        };
+    };
+    ChatbotController_status_v1: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Chat status */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        enabled: boolean;
+                    };
+                };
+            };
+        };
+    };
+    ChatbotController_reply_v1: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": {
+                    /** @default [] */
+                    history?: {
+                        content: string;
+                        /** @enum {string} */
+                        role: "user" | "assistant";
+                    }[];
+                    /**
+                     * @default bn
+                     * @enum {string}
+                     */
+                    locale?: "bn" | "en";
+                    /** @example 1000 taka er modde ki ki ache? */
+                    message: string;
+                };
+            };
+        };
+        responses: {
+            /** @description Reply and the dishes it names */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        products: {
+                            imageUrl: string | null;
+                            name: string;
+                            /** @example 1500.00 */
+                            price: string | null;
+                            slug: string;
+                        }[];
+                        reply: string;
+                    };
+                };
+            };
+            /** @description VALIDATION_FAILED */
+            400: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+            /** @description TOO_MANY_REQUESTS */
+            429: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+            /** @description SERVICE_UNAVAILABLE: switched off or not reachable */
+            503: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
                 };
             };
         };

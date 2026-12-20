@@ -42,5 +42,9 @@ export type AdminZone = Get<'/api/v1/admin/delivery-zones'>[number];
 export type ZoneWrite = Body<'/api/v1/admin/delivery-zones', 'post'>;
 export type AdminRider = Get<'/api/v1/admin/riders'>[number];
 export type RiderWrite = Body<'/api/v1/admin/riders', 'post'>;
+export type ChatbotSettings = Get<'/api/v1/admin/chatbot'>;
+export type ChatbotSettingsWrite = Body<'/api/v1/admin/chatbot', 'put'>;
+export type ChatbotCheck =
+  paths['/api/v1/admin/chatbot/check']['post']['responses'][200]['content']['application/json'];
 export type SettingKey =
   paths['/api/v1/admin/site-settings/{key}']['put']['parameters']['path']['key'];

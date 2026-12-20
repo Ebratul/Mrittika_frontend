@@ -5,6 +5,12 @@ import { expect, test } from './fixtures';
 /** The filters fold into a disclosure on a phone; open it there so the controls can be used. */
 async function openFilters(page: Page) {
   const summary = page.locator('summary', { hasText: 'ফিল্টার' });
+  // isVisible() does not wait, and the listing streams in: first wait for either form of the panel.
+  await page
+    .locator('summary, section')
+    .filter({ hasText: 'ফিল্টার', visible: true })
+    .first()
+    .waitFor();
   if (await summary.isVisible()) await summary.click();
 }
 

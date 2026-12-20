@@ -7,6 +7,8 @@ Versions follow [Semantic Versioning](https://semver.org/); v1.0.0 is tagged at 
 
 ### Added
 
+- Chat assistant on every public page: answers about the menu, prices, budget and delivery with links to the dishes,
+  and an admin page (Settings → Chatbot) for the AI provider, model names, API keys and a connection test.
 - Phase 13: admin orders with status tabs and counts, filters (date, area, rider, payment, source, search), a list
   and a kanban board that only allows the moves a role may make, and a new-order alert every 20 seconds with an
   optional beep.
