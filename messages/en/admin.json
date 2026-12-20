@@ -130,7 +130,20 @@
       "siteSettings": "Site settings",
       "businessProfile": "Business profile",
       "deliveryZones": "Delivery zones",
-      "riders": "Riders"
+      "riders": "Riders",
+      "cashBook": "Cash book",
+      "dailyAccounts": "Daily accounts",
+      "purchases": "Purchases",
+      "suppliers": "Suppliers",
+      "expenses": "Expenses",
+      "recurringExpenses": "Recurring expenses",
+      "riderPayouts": "Rider payouts",
+      "reports": "Reports",
+      "stockStatement": "Stock statement",
+      "inventoryItems": "Stock items",
+      "consumption": "Kitchen consumption",
+      "staff": "Staff and roles",
+      "audit": "Audit log"
     },
     "roles": {
       "SUPER_ADMIN": "Owner (super admin)",
